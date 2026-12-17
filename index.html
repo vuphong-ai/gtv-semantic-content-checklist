@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>GTV Semantic Content Standard — Checklist Tổng Hợp (Cập nhật 11/12/2026)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 14.5px;
+  }
+
+  /* Layout */
+  .app {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-right: 1px solid #1e293b;
+  }
+
+  .brand {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .brand-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #1d4ed8;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .brand h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.35;
+  }
+  .brand p {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  .progress-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+  .progress-header strong {
+    color: #fff;
+    font-size: 15px;
+  }
+  .progress-bar {
+    height: 7px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #10b981);
+    transition: width 0.25s ease;
+  }
+  .progress-sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .progress-sub span b { color: #f8fafc; }
+
+  .score-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+  }
+  .score-box-title {
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-result {
+    font-size: 16px;
+    font-weight: 800;
+    color: #34d399;
+  }
+  .score-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .score-inputs label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    color: #94a3b8;
+  }
+  .score-inputs input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .score-formula {
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: #94a3b8;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .nav-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    padding: 4px 8px;
+  }
+  .nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav a:hover {
+    background: #1e293b;
+    color: #fff;
+  }
+  .nav a .nav-count {
+    font-size: 11px;
+    background: #1e293b;
+    color: #94a3b8;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .nav a:hover .nav-count {
+    background: #334155;
+    color: #fff;
+  }
+
+  .sidebar-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #1e293b;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-side {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-side:hover { background: #334155; }
+  .btn-side.danger:hover { background: #7f1d1d; border-color: #991b1b; }
+
+  /* Main content */
+  .main {
+    padding: 24px 32px 64px;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 248, 251, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 12px 0 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-wrap {
+    flex: 1 1 280px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: var(--surface);
+    font-size: 13.5px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-wrap input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { border-color: #64748b; color: var(--text); }
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Section cards */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    overflow: hidden;
+    scroll-margin-top: 74px;
+  }
+  .section-head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .section-head h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-head p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .sec-pill {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .section-body {
+    padding: 18px 22px 22px;
+  }
+
+  /* Callouts & diagnosis */
+  .alert {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border: 1px solid;
+    font-size: 13.5px;
+  }
+  .alert-red { background: var(--red-bg); border-color: var(--red-border); color: #7f1d1d; }
+  .alert-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #78350f; }
+  .alert-blue { background: var(--primary-soft); border-color: var(--primary-border); color: #1e3a8a; }
+  .alert-green { background: var(--green-bg); border-color: var(--green-border); color: #14532d; }
+  .alert strong.alert-title {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .diag-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-2);
+  }
+  .diag-card.red { border-top: 3px solid #dc2626; background: #fffafa; }
+  .diag-card.amber { border-top: 3px solid #d97706; background: #fffdf7; }
+  .diag-card.purple { border-top: 3px solid #7c3aed; background: #faf8ff; }
+  .diag-card h3 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .diag-card p {
+    font-size: 12.8px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .diag-fix {
+    font-size: 12.3px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    border-radius: 7px;
+    color: var(--text);
+  }
+  .diag-fix b { color: var(--green); }
+
+  /* Pipeline flow */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 14px 0 6px;
+  }
+  .pipe-step {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 9px;
+    font-size: 11.5px;
+    position: relative;
+  }
+  .pipe-step .step-num {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 3px;
+  }
+  .pipe-step .step-name {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 12.2px;
+    margin-bottom: 4px;
+  }
+  .pipe-step .step-owner {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+  }
+  .owner-seo { background: #dbeafe; color: #1e40af; }
+  .owner-content { background: #dcfce7; color: #166534; }
+  .owner-both { background: #f3e8ff; color: #6b21a8; }
+  .pipe-step .step-gate {
+    font-size: 10.5px;
+    color: var(--red);
+    font-weight: 700;
+    border-top: 1px dashed var(--border-strong);
+    padding-top: 4px;
+    margin-top: 4px;
+  }
+
+  /* Group subheaders */
+  .group-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    background: var(--surface-2);
+    padding: 7px 12px;
+    border-radius: 7px;
+    margin: 16px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .group-title:first-child { margin-top: 0; }
+
+  /* Checklist items */
+  .cl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cl-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .cl-item:hover { border-color: #94a3b8; }
+  .cl-item.checked {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .cl-item.checked .cl-title {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+  .cl-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    cursor: pointer;
+  }
+  .cl-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: #0f172a;
+    color: #fff;
+  }
+  .cl-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .tag-gate { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+  .tag-geo { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .tag-new { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+  .tag-nc { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+  .tag-owner { background: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
+
+  .cl-desc {
+    font-size: 13.2px;
+    color: var(--text-muted);
+  }
+  .cl-desc strong { color: var(--text); }
+  .cl-desc code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #0f172a;
+  }
+  .cl-fail {
+    margin-top: 5px;
+    font-size: 12.2px;
+    color: #991b1b;
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 4px 8px;
+    border-radius: 0 5px 5px 0;
+  }
+
+  /* Tables */
+  .tbl-wrap {
+    overflow-x: auto;
+    margin: 10px 0 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text);
+    font-size: 12.3px;
+  }
+  tr:nth-child(even) td { background: #fcfdff; }
+
+  /* Two-column boxes */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .mini-card {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: var(--surface-2);
+  }
+  .mini-card h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+  .mini-card ul {
+    padding-left: 18px;
+    font-size: 12.8px;
+    color: var(--text-muted);
+  }
+  .mini-card li { margin-bottom: 4px; }
+  .mini-card li strong { color: var(--text); }
+
+  /* Glossary & Anatomy */
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0 18px;
+  }
+  .anatomy-box {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: #f8fafc;
+    font-size: 12.2px;
+  }
+  .anatomy-box .ana-zone {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .anatomy-box .ana-terms {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.45;
+  }
+  .anatomy-box .ana-ex {
+    color: var(--text-muted);
+    font-size: 11.8px;
+  }
+  .gloss-term {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 13.5px;
+  }
+  .gloss-loc {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .ex-good {
+    color: #166534;
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    padding: 5px 8px;
+    border-radius: 0 5px 5px 0;
+    margin-bottom: 5px;
+    font-size: 12.4px;
+  }
+  .ex-bad {
+    color: #991b1b;
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 5px 8px;
+    border-radius: 0 5px 5px 0;
+    font-size: 12.4px;
+  }
+  .gloss-row td { line-height: 1.55; }
+
+  .hidden { display: none !important; }
+
+  /* Responsive */
+  @media (max-width: 1060px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .pipeline { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .anatomy-grid { grid-template-columns: 1fr 1fr; }
+    .main { padding: 16px; }
+  }
+
+  /* Print */
+  @media print {
+    .sidebar, .toolbar, .btn-side { display: none !important; }
+    .app { display: block; }
+    .main { max-width: 100%; padding: 0; }
+    .section { box-shadow: none; break-inside: avoid-page; margin-bottom: 14px; }
+    .cl-item { break-inside: avoid; }
+    body { background: #fff; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-badge">GTV SEO · Master Standard</span>
+      <h1>Checklist Content Semantic Toàn Diện</h1>
+      <p>Đồng bộ chuẩn mới nhất 11/12/2026<br>SOP v4.3 · G-BÀI · Non-Commodity v5 · CP-N7</p>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-header">
+        <span>Tiến độ rà soát</span>
+        <strong id="totalProgressText">0 / 0 (0%)</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="totalProgressBar"></div></div>
+      <div class="progress-sub">
+        <span>Hard Gates: <b id="prog-gates">0/6</b></span>
+        <span>Outline: <b id="prog-outline">0/20</b></span>
+        <span>Writing: <b id="prog-writing">0/21</b></span>
+        <span>Onpage: <b id="prog-onpage">0/23</b></span>
+        <span>GEO / AX: <b id="prog-geo">0/12</b></span>
+        <span>Audit / AI: <b id="prog-audit">0/8</b></span>
+      </div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-box-title">
+        <span>Tính điểm SOP v4</span>
+        <span class="score-result" id="sopScoreDisplay">10.0 / 10</span>
+      </div>
+      <div class="score-inputs">
+        <label>Số lỗi Chặn (−2đ)
+          <input type="number" id="inChan" min="0" max="20" value="0">
+        </label>
+        <label>Số lỗi Nên (−0.5đ)
+          <input type="number" id="inNen" min="0" max="40" value="0">
+        </label>
+      </div>
+      <div class="score-formula">Công thức: max(0, 10 − 2×Chặn − 0,5×Nên). Có ≥1 Chặn = chưa duyệt.</div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Mục lục hệ thống</div>
+      <a href="#sec-diag"><span>0. Chẩn đoán & Phối hợp SEO–Content</span><span class="nav-count">Cốt lõi</span></a>
+      <a href="#sec-gates"><span>1. 6 Hard Gates (Cổng chặn cứng)</span><span class="nav-count">6 gates</span></a>
+      <a href="#sec-outline"><span>2. Outline & AM (Google Sheet v4)</span><span class="nav-count">P0 + O1–18</span></a>
+      <a href="#sec-writing"><span>3. Content Writing & Humanize</span><span class="nav-count">W1–W21</span></a>
+      <a href="#sec-noncommodity"><span>4. Non-Commodity & Minh bạch AI</span><span class="nav-count">3 mức</span></a>
+      <a href="#sec-onpage"><span>5. Onpage Semantic SEO</span><span class="nav-count">P1–P23</span></a>
+      <a href="#sec-geo"><span>6. GEO / AI Search (AX & Bộ BÀI)</span><span class="nav-count">AX1–7 /12</span></a>
+      <a href="#sec-audit"><span>7. Audit 66đ, E-E-A-T & Quality Lab</span><span class="nav-count">Tier 2–3</span></a>
+      <a href="#sec-retired"><span>8. Luật cũ đã bỏ & Mẫu Feedback</span><span class="nav-count">Bắt buộc</span></a>
+      <a href="#sec-glossary"><span>9. Từ điển thuật ngữ (Ví dụ thực tế)</span><span class="nav-count">22 mục</span></a>
+    </nav>
+
+    <div class="sidebar-actions">
+      <button class="btn-side" onclick="window.print()">In / Xuất PDF</button>
+      <button class="btn-side danger" onclick="resetChecks()">Reset tick</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- STICKY TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm nhanh tiêu chí (vd: EAV, 200 từ, FAQ, Human effort, W13, P14, AI, Chặn...)">
+      </div>
+      <div class="filters">
+        <button class="chip active" data-filter="all">Tất cả</button>
+        <button class="chip" data-filter="gate">🔴 Hard Gate / Chặn</button>
+        <button class="chip" data-filter="new">🔵 Mới T10–T12/2026</button>
+        <button class="chip" data-filter="geo">🟠 GEO / AI Search</button>
+        <button class="chip" data-filter="nc">🟣 Non-Commodity / AI</button>
+        <button class="chip" data-filter="unchecked">⬜ Chưa tick</button>
+      </div>
+    </div>
+
+    <!-- SECTION 0: DIAGNOSIS & COORDINATION -->
+    <section class="section" id="sec-diag">
+      <div class="section-head">
+        <div>
+          <h2>0. Chẩn Đoán Thực Trạng & Nguyên Tắc Phối Hợp SEO ↔ Content</h2>
+          <p>Hệ thống lại từ feedback thực tế toàn portfolio của CEO: muốn chạy AI, backlink hay go global thì phải sửa dứt điểm nền tảng Content trước.</p>
+        </div>
+        <span class="sec-pill">Đọc trước khi train team</span>
+      </div>
+      <div class="section-body">
+        <div class="diag-grid">
+          <div class="diag-card red">
+            <h3>Bẫy #1 — Sửa hời hợt, chưa đạt chuẩn</h3>
+            <p>SEO feedback chung chung ("bài hơi nhạt, thêm ý đi") → Content sửa cho có, vẫn thiếu EAV, thiếu L0, không có Human Effort thật. Cả hai đều nghĩ "đã sửa rồi" nhưng bài vẫn rớt chuẩn.</p>
+            <div class="diag-fix"><b>Cách chặn:</b> Mọi feedback bắt buộc ghi đúng định dạng <code>Chặn · [Mã mục] · Cần đổi gì — Vì sao</code>. Chưa hết lỗi Chặn = không duyệt.</div>
+          </div>
+          <div class="diag-card amber">
+            <h3>Bẫy #2 — SEO tự chạy AI èo èo + Humanize chữa cháy</h3>
+            <p>Thấy Content chậm/dở nên SEO tự prompt AI viết rồi Humanize đăng luôn. <b>Humanize chỉ sửa câu chữ bề mặt (surgical)</b>, KHÔNG cứu được bài hỏng từ gốc (sai Intent, rỗng dữ liệu thật, sai cấu trúc AM).</p>
+            <div class="diag-fix"><b>Cách chặn:</b> Cấm bỏ qua Phase Outline Sheet + Fact Verify + Media Brief. Bật cổng <code>G-HE-01</code> (phải có bằng chứng thật từ H1) và <code>P0</code> trước Onpage.</div>
+          </div>
+          <div class="diag-card purple">
+            <h3>Bẫy #3 — Đang đạt KPI nhưng content rỗng ruột (Rủi ro phạt)</h3>
+            <p>Dự án đang có traffic/top nhưng bài vẫn là commodity AI, có FAQ AI cuối trang, chữ độn nửa dưới, claim tự phong "#1/hàng đầu" hoặc ảnh AI giả thật → dễ sập ở đợt Core/Spam Update kế tiếp.</p>
+            <div class="diag-fix"><b>Cách chặn:</b> Chạy kiểm định <b>Non-Commodity (Lớp A + Lớp B)</b>, lọc claim rủi ro bằng <code>content-quality-lab</code> và Audit E-E-A-T định kỳ.</div>
+          </div>
+        </div>
+
+        <div class="alert alert-blue">
+          <strong class="alert-title">Chuỗi bàn giao 7 trạm chuẩn (Không đạt cổng trước → Tuyệt đối không nhảy sang trạm sau)</strong>
+          Mỗi trạm có người chịu trách nhiệm chính và cổng kiểm máy/người rõ ràng để tránh tình trạng đùn đẩy hoặc làm tắt:
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-step">
+            <div class="step-num">Trạm 1</div>
+            <div class="step-name">Research & QP</div>
+            <span class="step-owner owner-seo">Team SEO</span>
+            <div>Intent, 3Cs, SERP Top 10, Query Processing, Fan-out ≤4 cluster.</div>
+            <div class="step-gate">Gate: Đúng Page Type & không trùng URL</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 2</div>
+            <div class="step-name">Outline & AM</div>
+            <span class="step-owner owner-both">Content + SEO duyệt</span>
+            <div>Google Sheet cột A–F, Câu mở dạng ý, Word count trần, Nguồn cột D.</div>
+            <div class="step-gate">Gate: lint 0 LOI · G-HE-01 · O1–O18</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 3</div>
+            <div class="step-name">Viết Draft</div>
+            <span class="step-owner owner-content">Team Content</span>
+            <div>Bám outline bất biến, 60 rules, L0 Unique-first, EAV, đọc 2 bài mẫu.</div>
+            <div class="step-gate">Gate: G-VOICE-01 · G-DRAFT-01 · G-BÀI</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 4</div>
+            <div class="step-name">Fact Verify</div>
+            <span class="step-owner owner-content">Content / QC</span>
+            <div>So KB khách (Tier 0) + cột D. Lập Data Correction Log, không tự bịa số.</div>
+            <div class="step-gate">Gate: 0 claim unverified/bịa số</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 5</div>
+            <div class="step-name">Media Brief</div>
+            <span class="step-owner owner-content">Content + Image</span>
+            <div>8 loại media, sơ đồ/ảnh chụp thật có chú thích. Cấm ảnh AI giả thật.</div>
+            <div class="step-gate">Gate: G-BRIEF-01 · CP-N7 Mức 3</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 6</div>
+            <div class="step-name">Humanize & QC</div>
+            <span class="step-owner owner-content">Content + SEO EX</span>
+            <div>Sửa W10–W14 (giữ chủ-vị, nối câu), kiểm từ khó & dấu vết máy.</div>
+            <div class="step-gate">Gate: V-Pass P0 · G-PROV-01</div>
+          </div>
+          <div class="pipe-step">
+            <div class="step-num">Trạm 7</div>
+            <div class="step-name">Onpage & GEO</div>
+            <span class="step-owner owner-seo">Team SEO</span>
+            <div>P1–P23, Semantic HTML5, AX1–AX7, kiểm thực tế Desktop/Mobile.</div>
+            <div class="step-gate">Gate: /23 · AX · Lead random 25–30%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 6 HARD GATES -->
+    <section class="section" id="sec-gates">
+      <div class="section-head">
+        <div>
+          <h2>1. Sáu Cổng Chặn Cứng (Hard Gates — Fail 1 Mục = Dừng & Trả Về)</h2>
+          <p>Đây là 6 hàng rào quan trọng nhất để chấm dứt tình trạng "bài hỏng vẫn lọt lên web". Lead chỉ cần kiểm nhanh 6 cổng này trước khi xem chi tiết.</p>
+        </div>
+        <span class="sec-pill">Ưu tiên số 1</span>
+      </div>
+      <div class="section-body">
+        <div class="cl-list">
+          <div class="cl-item" data-group="gates" data-tags="gate">
+            <input type="checkbox" id="chk-g1">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">P0</span>
+                <span class="cl-title">Content Quality Gate (9 items phải V-Pass trước Onpage)</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-owner">SEO EX duyệt</span>
+              </div>
+              <div class="cl-desc">Xác nhận bài đã qua Writer Self-Check + SEO EX Verify (tốt nhất khác người viết) đủ 9 mục: <strong>Search Intent (O1), Heading Hierarchy/Same Predicate (O3–O5), Intro General Summary (W1), L0 Answer-First (W2), Citation sau claim (W3), Paragraph Flow (W12), Conclusion & CTA, FAQ đúng chuẩn, Follow Outline & AM (W18)</strong>.</div>
+              <div class="cl-fail">Lỗi phổ biến: SEO thấy content dở nhưng ngại trả về, cố onpage đè lên → bài hỏng lõi vẫn lên web.</div>
+            </div>
+          </div>
+
+          <div class="cl-item" data-group="gates" data-tags="gate geo">
+            <input type="checkbox" id="chk-g2">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">G-BÀI</span>
+                <span class="cl-title">Gate GEO 4 Item Kiến Trúc Passage (GE-16 · GE-17 · GE-18 · GE-19)</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-geo">GEO</span>
+              </div>
+              <div class="cl-desc">
+                <strong>GE-16:</strong> 100–150 từ đầu trả lời thẳng, bỏ storytelling intro + bài informational chính có Key-Facts table (3–6 fact).<br>
+                <strong>GE-17:</strong> 1 trang = 1 câu hỏi chính, map fan-out <code>≤ 4 cluster</code> (≥ 2 câu hỏi lớn → tách page QDP).<br>
+                <strong>GE-18:</strong> Câu đầu sau mọi heading trả lời đúng pattern (định nghĩa/how-to/so sánh/yes-no), đủ E-A-V (<code>~40–75 từ</code> tham khảo).<br>
+                <strong>GE-19 (Chuẩn Chunk GTV mới):</strong> Không cap số từ H2 · <code>1 heading = 1 facet</code> tự đứng · <strong>cấm hồi chỉ xuyên section</strong> (<em>"như đã nói ở trên"</em>) · mỗi khối ý <code>&lt; ~200 từ</code> · heading tổ tiên có nghĩa (cấm <em>"Tổng quan/Kết luận/Phần 2"</em>) · mỗi câu S-V-O tự đứng.
+              </div>
+            </div>
+          </div>
+
+          <div class="cl-item" data-group="gates" data-tags="gate new nc">
+            <input type="checkbox" id="chk-g3">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">G-HE-01</span>
+                <span class="cl-title">Human Effort Gate (Bắt buộc có bằng chứng thật từ hàng H1)</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-new">Mới 07/12</span>
+                <span class="tag tag-nc">Non-Commodity</span>
+              </div>
+              <div class="cl-desc">Các bài thuộc nhóm <strong>pillar, hub, core section, quality node, content template, YMYL</strong> bắt buộc có mục <code>Human effort (cả bài)</code> + 4 dòng <code>E-E-A-T</code> ở hàng H1. Riêng pillar, hub, core section, quality node phải có tối thiểu <strong>1 mục trạng thái "Đã có"</strong> trước khi giao Writer.</div>
+              <div class="cl-fail">Lỗi phổ biến: Bịa câu trải nghiệm ngôi thứ nhất ("Theo kinh nghiệm của chúng tôi...") nhưng không có đầu vào thật ở H1 → bị đánh lỗi Chặn (effort giả).</div>
+            </div>
+          </div>
+
+          <div class="cl-item" data-group="gates" data-tags="gate new">
+            <input type="checkbox" id="chk-g4">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">G-VOICE-01</span>
+                <span class="cl-title">Voice Anchor Gate (Đọc đủ 2 bài mẫu duyệt trước khi viết)</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-owner">Content</span>
+              </div>
+              <div class="cl-desc">Bắt buộc đọc full <strong>2 bài mẫu đã duyệt</strong> của brand trong <code>00-context/examples/full-article/</code> để neo giọng văn (opening, nhịp câu, vốn từ). Thư mục trống = <strong>DỪNG</strong>, không viết bằng "giọng AI mặc định".</div>
+            </div>
+          </div>
+
+          <div class="cl-item" data-group="gates" data-tags="gate new">
+            <input type="checkbox" id="chk-g5">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">G-DRAFT-01</span>
+                <span class="cl-title">Outline Sheet Lint (0 LOI) & Draft 80–110% Trần Word Count</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-new">SOP v4.1</span>
+              </div>
+              <div class="cl-desc">Trước khi duyệt Outline phải chạy <code>outline_sheet.py lint</code> đạt <strong>0 LOI</strong>. Sau khi viết Draft phải chạy <code>outline_sheet.py check-draft</code>: độ dài từng section nằm trong <strong>80–110% trần</strong>, bám nguyên heading outline (bất biến), giữ đủ cụm bắt buộc.</div>
+            </div>
+          </div>
+
+          <div class="cl-item" data-group="gates" data-tags="gate new nc">
+            <input type="checkbox" id="chk-g6">
+            <div>
+              <div class="cl-top">
+                <span class="code-badge">G-BRIEF / G-PROV</span>
+                <span class="cl-title">Bắt buộc Media Brief trước Humanize & Kiểm dấu vết máy</span>
+                <span class="tag tag-gate">Hard Gate</span>
+                <span class="tag tag-new">Mới 16/11–07/12</span>
+              </div>
+              <div class="cl-desc">Không được nhảy thẳng từ Draft sang Humanize khi chưa có <code>06-verified/</code> và <code>07-media-brief/</code> (bài không cần ảnh vẫn lập brief ghi 0 ảnh). Mọi phase viết/sửa bài chạy <code>provenance_check.py</code> kiểm ký tự ẩn & metadata máy.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: OUTLINE & AM -->
+    <section class="section" id="sec-outline">
+      <div class="section-head">
+        <div>
+          <h2>2. Checklist Outline & Article Methodology (`P0` + `O1–O18`, chuẩn Google Sheet v4–v4.2)</h2>
+          <p>Outline & AM quyết định 70% chất lượng bài viết. Chuẩn mới làm trực tiếp trên Google Sheet (cột A–Q), ngừng dùng outline-to-html cho bài mới.</p>
+        </div>
+        <span class="sec-pill">Tier 1 · 20 mục (gồm O6a/O6b)</span>
+      </div>
+      <div class="section-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px">Cột Sheet</th>
+                <th style="width:165px">Tên cột</th>
+                <th>Quy chuẩn bắt buộc (SOP v4–v4.2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><b>Cột A</b></td><td>Định dạng</td><td><code>H1 · Intro · H2 · H3 · Khối · FAQ · Outro · Supplemental</code></td></tr>
+              <tr><td><b>Cột B</b></td><td>Heading Name</td><td>Tên heading chuẩn; hàng mốc ghi <code>— SUPPLEMENTAL CONTENT —</code></td></tr>
+              <tr><td><b>Cột C</b></td><td>Ô AM (mỗi nhãn 1 dòng)</td><td><code>Trình bày</code> · <code>Word count estimate</code> (trần) · <code>Câu mở</code> (ý ≤30 từ, không ngoặc kép) · <code>Câu hỏi cần trả lời (theo thứ tự)</code> kèm <code>[L1]–[L6]</code> + dòng <code>Chuyển sang…</code> · <code>Information gain</code> · <code>Human effort</code> · <code>Contextual phrase</code>. Hàng H1 thêm <code>Information gain (cả bài)</code>, <code>Human effort (cả bài)</code>, <code>E-E-A-T</code> (4 dòng).</td></tr>
+              <tr><td><b>Cột D</b></td><td>Data source</td><td>Mỗi fact 1 dòng <code>fact — nguồn</code> (văn bản/điều khoản, KB-id, URL). Chưa kiểm ghi <code>CẦN XÁC MINH: …</code></td></tr>
+              <tr><td><b>Cột E</b></td><td>Yêu cầu hình (nếu có)</td><td>Dòng 1: <code>&lt;Loại trong 8 định dạng&gt;: &lt;mô tả&gt;</code> · Dòng 2: <code>Alt: …</code>. Khối tương tác mới cần đường <code>(utility: …; duyệt: &lt;tên&gt;)</code></td></tr>
+              <tr><td><b>Cột F</b></td><td>Note</td><td>Ranh giới scope, điều không viết, internal link, số lần nhắc brand, lý do <code>Vượt trần: &lt;lý do&gt;</code></td></tr>
+              <tr><td><b>Cột G–Q</b></td><td>Query path</td><td>URL SERP, keyword, volume, position, top 1, authority site</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group-title"><span>A. Cấu trúc Outline (P0 + O1–O10, gồm O6a/O6b)</span><span>12 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="outline" data-tags="gate">
+            <input type="checkbox" id="chk-o0">
+            <div>
+              <div class="cl-top"><span class="code-badge">P0-O</span><span class="cl-title">Template & QP Handoff Check</span><span class="tag tag-gate">Gate</span></div>
+              <div class="cl-desc">Đã đọc Research Primer + hồ sơ chẩn đoán <strong>Query Processing (QP)</strong> của team SEO (nếu có) để tránh 2 URL tranh cùng query template; đúng cấu trúc Sheet cột A–Q.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="gate geo">
+            <input type="checkbox" id="chk-o1">
+            <div>
+              <div class="cl-top"><span class="code-badge">O1</span><span class="cl-title">Search Intent & 3Cs Framework (QDP Gate)</span><span class="tag tag-gate">Chặn nếu sai</span><span class="tag tag-geo">GE-17</span></div>
+              <div class="cl-desc">Phân tích Top 10 SERP xác định Intent (Dominant / Fractured / Hybrid) + 3Cs (Content Type / Format / Angle). Hybrid intent → Main phục vụ intent chính, lồng ghép intent phụ tự nhiên. Bài gánh ≥2 câu hỏi chính → tách page theo QDP.</div>
+              <div class="cl-fail">Lỗi chết người: SERP là Category/Tool/Recipe nhưng cố viết Blog định nghĩa dài dòng.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o2">
+            <div>
+              <div class="cl-top"><span class="code-badge">O2</span><span class="cl-title">Flow Main Content & Same Predicate</span></div>
+              <div class="cl-desc">9–10 heading đầu giải quyết trọn Macro Context (Centerpiece zone) và giữ cùng 1 Predicate xuyên suốt; ý lệch predicate đẩy xuống Supplement.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o3">
+            <div>
+              <div class="cl-top"><span class="code-badge">O3</span><span class="cl-title">Flow Open–Close</span></div>
+              <div class="cl-desc">Heading đầu và heading cuối có liên kết ngữ nghĩa (đồng nghĩa / trái nghĩa / vòng khép chủ đề).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="geo">
+            <input type="checkbox" id="chk-o4">
+            <div>
+              <div class="cl-top"><span class="code-badge">O4</span><span class="cl-title">Contextual Vector & Concordance</span><span class="tag tag-geo">GE-16</span></div>
+              <div class="cl-desc">Đọc nối tất cả heading từ H1 đến cuối thành một bản tóm tắt có hướng đi mạch lạc; thứ tự H2 khớp 100% thứ tự nhắc trong Intro (Concordance).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="geo">
+            <input type="checkbox" id="chk-o5">
+            <div>
+              <div class="cl-top"><span class="code-badge">O5</span><span class="cl-title">Contextual Hierarchy & Scope Containment</span><span class="tag tag-geo">GE-19</span></div>
+              <div class="cl-desc">H2 phản chiếu H1; H3 nằm gọn trong phạm vi H2 (không rộng hơn H2); không lặp ý. Heading tổ tiên phải mang nghĩa cụ thể (cấm <em>"Tổng quan"</em>, <em>"Kết luận"</em>, <em>"Phần 2"</em>).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o6a">
+            <div>
+              <div class="cl-top"><span class="code-badge">O6a</span><span class="cl-title">Authority Site + Source Context</span></div>
+              <div class="cl-desc">Tham chiếu Authority site + Top 1 URL để đạt sàn comprehensiveness, đồng thời lồng góc nhìn & năng lực thật của Source Context brand.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o6b">
+            <div>
+              <div class="cl-top"><span class="code-badge">O6b</span><span class="cl-title">Attribute Filtration (Query Analysis + RPP)</span></div>
+              <div class="cl-desc">Export query từ Top 1, Authority, Top 3 đối thủ; lọc qua RPP để đảm bảo phủ đủ mọi attribute MANDATORY mà đối thủ đang rank.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="geo">
+            <input type="checkbox" id="chk-o7">
+            <div>
+              <div class="cl-top"><span class="code-badge">O7</span><span class="cl-title">K2Q (Keyword → Question) & Cluster Fan-out</span><span class="tag tag-geo">GE-17</span></div>
+              <div class="cl-desc">Chuyển từ khóa sang câu hỏi thật khi SERP/PAA có tín hiệu hỏi; gom query fan-out thành <strong>≤ 4 cluster</strong> và mỗi cluster có ≥ 1 heading cover (không cố nhồi mọi sub-query lẻ).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o8">
+            <div>
+              <div class="cl-top"><span class="code-badge">O8</span><span class="cl-title">Coverage, Allocation & Trần Word Count</span><span class="tag tag-new">SOP v4.1</span></div>
+              <div class="cl-desc">Tỷ lệ <strong>Main / Supplemental = 60–80 / 20–40</strong> (có hàng mốc <code>Supplemental</code>). <strong>Word count là TRẦN</strong> (neo theo Section Benchmark đối thủ, phân vân chọn mức thấp): H2 không có H3 con <strong>≤ 200 từ</strong>, muốn vượt phải ghi <code>Vượt trần: &lt;lý do&gt;</code> ở cột F.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o9">
+            <div>
+              <div class="cl-top"><span class="code-badge">O9</span><span class="cl-title">RQ Decision (Representative Question)</span></div>
+              <div class="cl-desc">Single-layer (1 Macro Context) dùng 1 RQ làm cầu sang Supplement; Multi-layer dùng 2–3 RQ làm ranh giới giữa các lớp nội dung.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o10">
+            <div>
+              <div class="cl-top"><span class="code-badge">O10</span><span class="cl-title">Contextual Flow (Dòng chuyển tiếp)</span><span class="tag tag-new">SOP v4</span></div>
+              <div class="cl-desc">Dòng cuối cùng trong danh sách câu hỏi mỗi heading bắt buộc ghi rõ <code>Chuyển sang &lt;heading kế&gt;: &lt;ý nối&gt;</code> (không cần ghi tên kỹ thuật nối).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>B. Article Methodology — AM (O11–O16)</span><span>6 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o11">
+            <div>
+              <div class="cl-top"><span class="code-badge">O11</span><span class="cl-title">Contextual Structure (Đủ nhãn chuẩn trong ô AM)</span><span class="tag tag-new">SOP v4</span></div>
+              <div class="cl-desc">Điền mỗi nhãn 1 dòng chuẩn SOP v4; định nghĩa/phạm vi viết thành câu hỏi (vd <em>"X trong bài này gồm gì, không gồm gì?"</em>); chỉ ghi giọng văn khi khác voice mặc định.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="gate new geo">
+            <input type="checkbox" id="chk-o12">
+            <div>
+              <div class="cl-top"><span class="code-badge">O12</span><span class="cl-title">Layers, PQ Depth & Câu Mở Dạng Ý</span><span class="tag tag-gate">Lint chặn</span><span class="tag tag-new">SOP v4.1–4.2</span><span class="tag tag-geo">GE-18</span></div>
+              <div class="cl-desc">Mọi H2/H3 có <code>Câu mở</code> dạng ý (<strong>không ngoặc kép</strong>, tối đa <strong>30 từ</strong>; chỉ dùng <code>Câu mở (nguyên văn): "..."</code> khi có yêu cầu cụ thể). PQ đánh số theo thứ tự người đọc hỏi, gắn <code>[L1]–[L6]</code> (HIGH 3–5 · MEDIUM 1–2 · LOW 0–1). <strong>Cấm nhãn cũ</strong> <code>L0:</code>, <code>Layers:</code>, <code>Mode A/B</code>, <code>PQ Pathway</code>.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o13">
+            <div>
+              <div class="cl-top"><span class="code-badge">O13</span><span class="cl-title">Media & Format Justify (8 định dạng ở cột E)</span><span class="tag tag-new">SOP v4 + 07/12</span></div>
+              <div class="cl-desc">Dòng <code>Trình bày:</code> ghi cụ thể số đoạn/mục/cột bảng. Cột E ghi loại trong 8 định dạng chuẩn (Ảnh chụp thật, Sơ đồ, Ảnh màn hình, Infographic, Bảng hình, Video, Khối tương tác, Ảnh đại diện) + <code>Alt:</code>. Khối tương tác khi SERP chưa có cần ghi <code>(utility: …; duyệt: &lt;tên&gt;)</code>.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o14">
+            <div>
+              <div class="cl-top"><span class="code-badge">O14</span><span class="cl-title">EAV Granularity & Nguồn Cột D</span><span class="tag tag-new">SOP v4</span></div>
+              <div class="cl-desc">E & A nằm trong câu hỏi, V nằm sau dấu <code>→</code>; mỗi H2 Main có ≥1 câu hỏi đòi giá trị đo được; mọi fact có nguồn ở cột D (chưa kiểm ghi <code>CẦN XÁC MINH:</code>). YMYL ghi đủ tên nghiên cứu, năm, cỡ mẫu <code>n=</code>.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new">
+            <input type="checkbox" id="chk-o15">
+            <div>
+              <div class="cl-top"><span class="code-badge">O15</span><span class="cl-title">Contextual Phrase / N-gram</span><span class="tag tag-new">SOP v4</span></div>
+              <div class="cl-desc">Dòng <code>Contextual phrase:</code> có 3–5 cụm chuyên ngành/đồng nghĩa trên 1 dòng, cách nhau dấu <code>;</code> (bắt buộc ở H2 Main, tùy chọn ở H3).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="gate new nc">
+            <input type="checkbox" id="chk-o16">
+            <div>
+              <div class="cl-top"><span class="code-badge">O16</span><span class="cl-title">Information Gain & Human Effort (Hàng H1 + H2 Main)</span><span class="tag tag-gate">G-HE-01</span><span class="tag tag-nc">Non-Commodity</span></div>
+              <div class="cl-desc">Hàng H1 ghi rõ <code>Information gain (cả bài)</code>, <code>Human effort (cả bài)</code> (đầu vào — ai cung cấp — heading — Đã có/Cần xin) và 4 dòng <code>E-E-A-T</code>; mỗi H2 Main ghi <code>Information gain</code>. Phải thắng Top 1 tối thiểu <strong>1–2/7 trục</strong> (Coverage, Depth, Format, Unique Angle, Layers, Flow, UX/Visual).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>C. Supplement, FAQ & Bài So Sánh (O17–O18)</span><span>2 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="outline" data-tags="">
+            <input type="checkbox" id="chk-o17">
+            <div>
+              <div class="cl-top"><span class="code-badge">O17</span><span class="cl-title">Bridge to Supplement / RQ & Internal Link Cột F</span></div>
+              <div class="cl-desc">Có cầu nối mượt từ Main → Supplement (thường dạng <code>How…</code> / Grouping question); ghi rõ target + anchor text internal link ở cột F.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="outline" data-tags="new nc">
+            <input type="checkbox" id="chk-o18">
+            <div>
+              <div class="cl-top"><span class="code-badge">O18</span><span class="cl-title">Supplement, FAQ Thật & Luật Bài So Sánh (Best / Alternatives / Vs)</span><span class="tag tag-new">Mới 07/12</span><span class="tag tag-nc">Non-Commodity</span></div>
+              <div class="cl-desc"><strong>FAQ:</strong> Chỉ giữ hàng FAQ khi câu hỏi có thật và thân bài chưa trả lời (bỏ FAQ AI độn cuối trang). <strong>Bài Best / Alternatives / Vs:</strong> Bắt buộc có 3 yếu tố: (1) bằng chứng dùng thật, (2) điểm mình chưa bằng đối thủ, (3) nói rõ lập trường.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONTENT WRITING & HUMANIZE -->
+    <section class="section" id="sec-writing">
+      <div class="section-head">
+        <div>
+          <h2>3. Checklist Content Writing & Humanize (`W1–W21`, SOP v4–v4.3)</h2>
+          <p>Áp dụng 60 Semantic Writing Rules + bộ lọc chống AI tiếng Việt. Writer không có quyền tự thêm/bớt/đổi thứ tự H2/H3 của outline đã duyệt.</p>
+        </div>
+        <span class="sec-pill">Tier 1 · 21 items</span>
+      </div>
+      <div class="section-body">
+
+        <div class="group-title"><span>A. Semantic Writing (W1–W9)</span><span>9 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="writing" data-tags="gate geo">
+            <input type="checkbox" id="chk-w1">
+            <div>
+              <div class="cl-top"><span class="code-badge">W1</span><span class="cl-title">General Summary (Intro) + Key-Facts Table</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GE-16</span></div>
+              <div class="cl-desc">Kết hợp ~60% <strong>Extractive</strong> (fact/EAV thật của bài) + ~40% <strong>Abstractive</strong> (tổng hợp bằng lời writer). 100–150 từ đầu trả lời thẳng, bỏ storytelling intro; định nghĩa Central Entity; thứ tự mention = thứ tự H2 (Concordance). Bài informational chính có <strong>Key-Facts table</strong> (3–6 fact). Viết Intro chính thức SAU KHI xong thân bài.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="gate geo">
+            <input type="checkbox" id="chk-w2">
+            <div>
+              <div class="cl-top"><span class="code-badge">W2</span><span class="cl-title">Subordinate Text Match & 5 Mức Modality</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GE-18</span></div>
+              <div class="cl-desc">Câu đầu ngay dưới mọi heading khớp đúng format (<code>How to X</code> → <code>Để X…</code>, <code>What is X</code> → <code>X là…</code>), đủ E-A-V (<code>~40–75 từ</code> tham khảo). Modality 5 mức khớp độ mạnh bằng chứng: <code>present</code> (fact) · <code>can/could/may</code> (nghiên cứu) · <code>should</code> (gợi ý) · <code>must</code> (an toàn YMYL) · <code>will</code> (hệ quả tất yếu). Mệnh đề <code>If</code> đặt SAU câu chính.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="gate">
+            <input type="checkbox" id="chk-w3">
+            <div>
+              <div class="cl-top"><span class="code-badge">W3</span><span class="cl-title">Dẫn Chứng Sau Claim & Be Certain</span><span class="tag tag-gate">P0</span></div>
+              <div class="cl-desc">Đặt nguồn <strong>SAU claim</strong> (<code>[Claim], theo [Source]</code>), không mở đầu rào đón <em>"Theo nghiên cứu, X có thể…"</em>. YMYL ghi đủ tên nghiên cứu, tác giả/tổ chức, năm, cỡ mẫu (<code>n=</code>); non-YMYL chỉ cần <code>[Claim], theo [Source]</code>.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="">
+            <input type="checkbox" id="chk-w4">
+            <div>
+              <div class="cl-top"><span class="code-badge">W4</span><span class="cl-title">Số Liệu Chính Xác & Ví Dụ Cụ Thể</span></div>
+              <div class="cl-desc">Loại bỏ từ mơ hồ (<em>"khoảng"</em>, <em>"xấp xỉ"</em>, <em>"rất nhiều"</em>). Mọi danh từ số nhiều phải kèm ngay <strong>≥ 3 ví dụ cụ thể</strong>; dùng serial comma chuẩn.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="">
+            <input type="checkbox" id="chk-w5">
+            <div>
+              <div class="cl-top"><span class="code-badge">W5</span><span class="cl-title">Define Entity 3 Cấp & Không Lặp Định Nghĩa</span></div>
+              <div class="cl-desc">Entity mới xử lý 3 cấp theo intent (Define sâu cho YMYL/Pillar · Set context 1 câu · Skip ở Transactional/Navigational). Intro và H2 <em>"X là gì?"</em> chia 2 trục khác nhau để không lặp.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="geo">
+            <input type="checkbox" id="chk-w6">
+            <div>
+              <div class="cl-top"><span class="code-badge">W6</span><span class="cl-title">EAV Completeness & Unique-First Intra-Block</span><span class="tag tag-geo">GE-20</span></div>
+              <div class="cl-desc">Mỗi paragraph chính có ≥1 câu đủ <strong>Entity + Attribute + Value</strong> đo được (mục tiêu <code>≥ 3 EAV/100 từ</code> ở Centerpiece + L0). Thứ tự câu trong 1 block L0: <strong>Câu 1 Unique → Câu 2–3 Root → cuối Rare</strong> (không dùng để đảo H2).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w7">
+            <div>
+              <div class="cl-top"><span class="code-badge">W7</span><span class="cl-title">5C, Đồng Nghĩa Từ Thường & Kỷ Luật Tiếng Việt</span><span class="tag tag-new">SOP v4.3</span></div>
+              <div class="cl-desc">Đạt 5C, Word Proximity, không lặp 1 từ quá 3 lần liên tiếp; <strong>bộ đồng nghĩa phải có ≥1 từ thường</strong> (vd: <em>cải thiện / làm tốt hơn / tăng / giúp</em>). <strong>Kỷ luật tiếng Việt:</strong> cấm chèn tiếng Anh lai căng cho từ thông thường; technical term thuộc whitelist dùng song ngữ lần đầu rồi giữ thuần EN.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="nc">
+            <input type="checkbox" id="chk-w8">
+            <div>
+              <div class="cl-top"><span class="code-badge">W8</span><span class="cl-title">Semantic Media & Chữ Quanh Ảnh Tự Đủ Ý</span><span class="tag tag-nc">Non-Commodity</span></div>
+              <div class="cl-desc">Media minh họa đúng ngữ cảnh (8 loại chuẩn), không dùng ảnh stock vô nghĩa; <strong>chữ quanh media vẫn phải đủ nghĩa khi bỏ ảnh</strong> (vì AI bots chủ yếu đọc HTML). Ảnh chụp thật cắt sát có khoanh chú thích; media quan trọng có logo/linh vật brand.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new nc">
+            <input type="checkbox" id="chk-w9">
+            <div>
+              <div class="cl-top"><span class="code-badge">W9</span><span class="cl-title">Writing Style per Intent & Lập Trường Rõ Ràng</span><span class="tag tag-new">Mới 07/12</span></div>
+              <div class="cl-desc">Đổi văn phong theo dạng bài (how-to trực diện, review trải nghiệm); riêng bài so sánh/đánh giá phải <strong>data-driven và nói rõ lập trường</strong>, không viết trung lập chung chung.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>B. Anti-AI & Human Writing (W10–W15)</span><span>6 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w10">
+            <div>
+              <div class="cl-top"><span class="code-badge">W10</span><span class="cl-title">Nuke Words (Tier 1/2) + Tier 3 Từ Khó / Hán-Việt</span><span class="tag tag-new">SOP v4.3</span></div>
+              <div class="cl-desc">Tier 1 cấm tuyệt đối (<code>0</code> lần: <em>"đóng vai trò quan trọng"</em>, <em>"delve into"</em>, <em>"trong bối cảnh hiện nay"</em>…); Tier 2 tối đa <code>1</code> lần. <strong>Tier 3 từ khó/Hán-Việt:</strong> ưu tiên từ thường khi đồng nghĩa; đo bằng <code>tu_kho_lint.py</code> (<code>≤ 20/1000 tiếng</code> đạt · <code>20–30</code> vàng · <code>&gt; 30</code> đỏ).</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w11">
+            <div>
+              <div class="cl-top"><span class="code-badge">W11</span><span class="cl-title">Câu Đầy Đủ Chủ–Vị–Bổ & Natural Prose</span><span class="tag tag-new">Vá Humanize 02/10</span></div>
+              <div class="cl-desc">Mọi câu phải đủ chủ ngữ – vị ngữ – bổ ngữ, đọc riêng 1 câu vẫn hiểu trọn nghĩa; cấm câu cụt cộc lốc (<em>"Nước. Quan trọng."</em>). Không hy sinh sự rõ ràng vì ép ngắn.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="gate geo new">
+            <input type="checkbox" id="chk-w12">
+            <div>
+              <div class="cl-top"><span class="code-badge">W12</span><span class="cl-title">Sentence Connection & Cấm Hồi Chỉ Xuyên Section</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GE-19</span></div>
+              <div class="cl-desc">Mạch câu liên hoàn <code>A → B → C</code> bằng phép nối, phép lặp, phép thế; không xóa trơn từ nối khi Humanize. Đoạn cuối section chuyển ý tự nhiên nhưng <strong>cấm đại từ hồi chỉ xuyên section</strong> khiến chunk mất ngữ cảnh khi cắt rời.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w13">
+            <div>
+              <div class="cl-top"><span class="code-badge">W13</span><span class="cl-title">Độ Dài Câu Theo Ý (Bỏ Bucket Số Từ Cũ)</span><span class="tag tag-new">SOP v4.3</span></div>
+              <div class="cl-desc">Mỗi câu mang 1 ý trọn vẹn (1 EAV hoặc 1 nhận định + điều kiện/ví dụ). Trong đoạn ≥4 câu, các câu không dài đều nhau (chênh ≤4 tiếng = lỗi "đoạn đều"). Tối đa 1 formal transition / 2–3 câu; ưu tiên từ nối khẩu ngữ tự nhiên. <strong>Bỏ bucket cũ 3–8 / 10–15 / 20–30 từ.</strong></div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w14">
+            <div>
+              <div class="cl-top"><span class="code-badge">W14</span><span class="cl-title">Personality & Voice (Bỏ Quota Câu Hỏi Tu Từ)</span><span class="tag tag-new">Vá 10/11</span></div>
+              <div class="cl-desc">Xưng hô trực tiếp, nhịp đoạn đa dạng, tránh lặp cùng 1 mẫu câu mở đầu liên tiếp. <strong>Không còn quota "1–2 câu hỏi tu từ/section".</strong></div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="gate new nc">
+            <input type="checkbox" id="chk-w15">
+            <div>
+              <div class="cl-top"><span class="code-badge">W15</span><span class="cl-title">Experience & Human Touch (Cấm Effort Giả)</span><span class="tag tag-gate">Chặn nếu bịa</span><span class="tag tag-new">SOP v4</span><span class="tag tag-nc">Non-Commodity</span></div>
+              <div class="cl-desc">Đưa 8 pattern trải nghiệm thực tế (Temporal Markers, Specific Observations ngoài specs, Test Methodology, Comparative Experience, Transparent Limitations…). <strong>Mọi câu trải nghiệm ngôi thứ nhất phải truy về 1 mục Human effort ở hàng H1</strong> — không nguồn = effort giả → <strong>Chặn</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>C. QA, Depth & Brand (W16–W21)</span><span>6 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="writing" data-tags="">
+            <input type="checkbox" id="chk-w16">
+            <div>
+              <div class="cl-top"><span class="code-badge">W16</span><span class="cl-title">Featured Snippet & Mật Độ Thông Tin</span></div>
+              <div class="cl-desc">Đối chiếu dạng FS trên SERP (paragraph/list/table); viết L0 có mật độ thông tin cao hơn đối thủ và bold cụm trả lời chính (40–60 từ là heuristic). Không tối ưu để săn FAQ/HowTo rich result đã bị Google gỡ.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new">
+            <input type="checkbox" id="chk-w17">
+            <div>
+              <div class="cl-top"><span class="code-badge">W17</span><span class="cl-title">Không Lặp, Nhất Quán SCN & Fact Từ KB (Tier 0)</span><span class="tag tag-new">KB Tier 0</span></div>
+              <div class="cl-desc">Không định nghĩa lại entity đã define; số liệu thống nhất xuyên bài và toàn SCN. Mọi fact sản phẩm/dịch vụ của khách phải lấy từ <strong>Kho tri thức KB đã duyệt</strong> trước, web sau.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="gate new">
+            <input type="checkbox" id="chk-w18">
+            <div>
+              <div class="cl-top"><span class="code-badge">W18</span><span class="cl-title">Follow Outline & AM (Bất Biến + 80–110% Trần)</span><span class="tag tag-gate">G-DRAFT-01</span><span class="tag tag-new">SOP v4.1</span></div>
+              <div class="cl-desc">Bám sát cấu trúc heading H1–H4 (không tự thêm/bớt/đổi thứ tự); trả lời đủ mọi PQ đúng thứ tự bằng câu khẳng định (không chép câu hỏi vào bài); viết <strong>80–110% trần word count</strong>; giữ ý Câu mở và viết lại theo giọng bài mẫu.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="new nc">
+            <input type="checkbox" id="chk-w19">
+            <div>
+              <div class="cl-top"><span class="code-badge">W19</span><span class="cl-title">Human Effort: Media & Evidence Truy Vết Cột D</span><span class="tag tag-new">SOP v4</span><span class="tag tag-nc">Non-Commodity</span></div>
+              <div class="cl-desc">Mọi mục Human effort <code>"Đã có"</code> ở hàng H1 phải xuất hiện đúng heading trong bài; mọi fact/số liệu trong bài truy vết được về cột D của outline hoặc KB.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="">
+            <input type="checkbox" id="chk-w20">
+            <div>
+              <div class="cl-top"><span class="code-badge">W20</span><span class="cl-title">Parent Heading = General Summary</span></div>
+              <div class="cl-desc">H2 có nhiều H3 con → phần ngay sau H2 (trước H3 đầu tiên) bắt buộc là tóm tắt tổng quan + preview đúng thứ tự H3 con. Không nhảy thẳng từ H2 sang H3.</div>
+            </div>
+          </div>
+          <div class="cl-item" data-group="writing" data-tags="">
+            <input type="checkbox" id="chk-w21">
+            <div>
+              <div class="cl-top"><span class="code-badge">W21</span><span class="cl-title">Tone, Brand Voice & Luật Surgical Humanize</span></div>
+              <div class="cl-desc">Khớp giọng 2 bài mẫu; đồng nhất xưng hô. Ở bước <strong>Humanize</strong>: soát đủ <code>W10–W14</code>, cấm đổi heading, cấm đổi URL/anchor text, cấm xóa <code>[IMG-XX]</code>; chỉ được tăng số từ theo 3 ngoại lệ (<code>data-fix</code>, <code>clarity</code> trả lại chủ-vị/từ nối, thêm nghĩa Việt/ví dụ số cho dễ hiểu).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-amber" style="margin-top:16px; margin-bottom:0;">
+          <strong class="alert-title">Nhắc cứng cho Team SEO (Khắc phục Trường hợp #2 của sếp Việt):</strong>
+          Humanize chỉ là lớp đánh bóng cuối cùng (Phase 6) sau khi bài đã có Outline chuẩn (Phase 2), Draft bám AM (Phase 3), Fact Verify sạch (Phase 4) và Media Brief (Phase 5). Tự prompt AI viết đại rồi chạy Humanize sẽ <b>không bao giờ</b> tạo ra Information Gain hay Lớp B bằng chứng thật.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: NON-COMMODITY & AI TRANSPARENCY -->
+    <section class="section" id="sec-noncommodity">
+      <div class="section-head">
+        <div>
+          <h2>4. Chuẩn Non-Commodity v5 & Khung Minh Bạch AI 3 Mức (`CP-N7`, 11/12/2026)</h2>
+          <p>Hàng rào bảo vệ website trước Google Core Update / Helpful Content và yêu cầu pháp lý/niềm tin khách hàng cuối 2026.</p>
+        </div>
+        <span class="sec-pill">Bản vá mới nhất 11/12</span>
+      </div>
+      <div class="section-body">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:170px">Mức Minh Bạch AI</th>
+                <th>Khi nào áp dụng</th>
+                <th>Quy định & Ranh giới bắt buộc (Áp cho GTV, TAG & Khách hàng)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag tag-owner">Mức 1 · AI phụ trợ</span></td>
+                <td>AI gom tài liệu, dựng khung AM, soát lỗi, làm công cụ Lớp A; người đưa Lớp B, sửa giọng & fact-check.</td>
+                <td>Ghi <strong>tác giả thật</strong> và <strong>người duyệt thật</strong>. Không cần gắn nhãn "AI viết" gây nhiễu niềm tin không cần thiết.</td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-geo">Mức 2 · AI tổng hợp / dịch / bảng số lớn</span></td>
+                <td>AI tổng hợp hàng trăm nguồn, dịch đa ngữ hoặc sinh bảng tra cứu từ dữ liệu gốc doanh nghiệp.</td>
+                <td>Bắt buộc thêm <strong>1 dòng minh bạch cách làm</strong>: <em>"Dữ liệu đo từ [nguồn], AI giúp tổng hợp và đội ngũ [tên] kiểm lại."</em></td>
+              </tr>
+              <tr>
+                <td><span class="tag tag-gate">Mức 3 · CẤM CỨNG</span></td>
+                <td>Tác giả ảo; <strong>ảnh AI giả người thật / đội ngũ / văn phòng / khách hàng / sản phẩm thật</strong>; số liệu bịa; thuê viết review hoặc seeding giấu nguồn.</td>
+                <td><strong>TUYỆT ĐỐI KHÔNG LÀM</strong>, kể cả khi khách hàng đề nghị. Báo Lead ngay. (Tham chiếu FTC 16 CFR Part 465 & EU AI Act Điều 50).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>Cấu trúc 2 lớp Non-Commodity (Phải có cả 2)</h4>
+            <ul>
+              <li><strong>Lớp A — Công cụ & Trình bày (AI dựng, người kiểm):</strong> Máy tính tương tác, checklist, quiz, sơ đồ WebP 2x desktop/mobile, bảng lọc, HTML5 sạch.</li>
+              <li><strong>Lớp B — Bằng chứng thật (Người giữ, khó chép):</strong> Ảnh chụp thật (GSC, GA4, sản phẩm, dự án), video chuyên gia, số tự đo, khảo sát khách, ca sửa lỗi thật, hồ sơ tác giả thật (Person schema + bio có link).</li>
+              <li><strong>2 bài test nhận diện bài Commodity:</strong> (1) Gom Top 5–10 nhờ AI tóm tắt lại mà ra tương đương bài mình = Commodity; (2) Xóa tên brand/tác giả mà đối thủ đăng nguyên văn được = Commodity.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>3 Làn Sản Xuất Content & Tốc Độ An Toàn</h4>
+            <ul>
+              <li><strong>Làn 1 — Từ nháp chuyên gia (~15–20%):</strong> Pillar, YMYL, bài đứng tên cá nhân, 3 tháng đầu site mới. Chuyên gia ghi âm/gõ nháp thô theo H2 → AI biên tập câu chữ, không đổi mạch.</li>
+              <li><strong>Làn 2 — Outline chi tiết + AI viết (~50–60%):</strong> Supporting/cluster cho site đã có lịch sử ≥3 tháng. Biên tập viên bắt buộc <strong>sửa 2 lượt</strong> (lượt 1 cắt & đảo mạch; lượt 2 sửa chữ chuyên môn + test 30 giây).</li>
+              <li><strong>Làn 3 — Bài thông số (~20–30%):</strong> Lấy dữ liệu đã duyệt từ <strong>KB Tier 0</strong>, không để AI tự suy thông số từ web.</li>
+              <li><strong>An toàn vận hành:</strong> Không chạy programmatic/batch ồ ạt khi site/subfolder chưa đủ 3 tháng; kiểm soát trần số bài/tuần & tỷ lệ bài cũ >12 tháng theo cluster.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ONPAGE SEMANTIC SEO -->
+    <section class="section" id="sec-onpage">
+      <div class="section-head">
+        <div>
+          <h2>5. Checklist Onpage Semantic SEO (`P0` + `P1–P23`, chấm `/23`)</h2>
+          <p>Chỉ thực hiện SAU KHI bài đạt cổng <code>P0</code>. Đã cập nhật toàn bộ bản vá bỏ LSI, chuẩn <code>&lt;strong&gt;</code>, bỏ quota cứng link/keyword cuối bài và Semantic HTML5 v1.4.</p>
+        </div>
+        <span class="sec-pill">Team SEO · /23</span>
+      </div>
+      <div class="section-body">
+        <div class="group-title"><span>A. Chuẩn bị & Meta Tags (P1–P5)</span><span>5 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p1">
+            <div><div class="cl-top"><span class="code-badge">P1</span><span class="cl-title">URL Structure</span></div>
+            <div class="cl-desc">Ngắn <code>3–5</code> từ, gạch ngang (<code>-</code>), không dấu/ID thừa, chứa keyword volume cao nhất, đúng folder topical map.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p2">
+            <div><div class="cl-top"><span class="code-badge">P2</span><span class="cl-title">Title Tag (Main Predicate ≠ H1 ≠ URL)</span></div>
+            <div class="cl-desc"><code>50–60</code> ký tự; từ khóa chính trong 3 từ đầu; mang <strong>Main Predicate</strong> khớp query cluster; <strong>Title ≠ H1 ≠ URL</strong>.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p3">
+            <div><div class="cl-top"><span class="code-badge">P3</span><span class="cl-title">Meta Description</span></div>
+            <div class="cl-desc"><code>150–160</code> ký tự, 1–2 keyword tự nhiên, nêu rõ câu trả lời/facet chính + CTA tăng CTR (không ép tỷ lệ keyword).</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p4">
+            <div><div class="cl-top"><span class="code-badge">P4</span><span class="cl-title">CTR Optimization</span></div>
+            <div class="cl-desc">Title tạo hook (số cụ thể, năm hiện tại, tính từ mạnh) → Meta bán giá trị (bảng so sánh, hướng dẫn chi tiết), không lặp ý Title; đối chiếu Top 5–10 SERP.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p5">
+            <div><div class="cl-top"><span class="code-badge">P5</span><span class="cl-title">H1 Optimization</span></div>
+            <div class="cl-desc">Duy nhất <code>1</code> H1/trang (<code>60–70</code> ký tự), chứa Salient Entity, đặt Macro Context và <strong>cùng predicate với Title</strong>.</div></div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>B. Heading & Contextual Vector (P6–P7)</span><span>2 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p6">
+            <div><div class="cl-top"><span class="code-badge">P6</span><span class="cl-title">Keyword & Variations trong Headings</span></div>
+            <div class="cl-desc">H2 mang attribute chính của Central Entity (<strong>không nhồi keyword chính vào mọi H2</strong>); dời semantic variations xuống H3/H4; mỗi sub-heading thêm <code>≥ 1</code> entity chuyên sâu mới.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p7">
+            <div><div class="cl-top"><span class="code-badge">P7</span><span class="cl-title">Word Order, K2Q & Subordinate Match</span></div>
+            <div class="cl-desc">Đưa entity lên đầu heading; dùng K2Q khi query hỏi; câu đầu sau heading khớp đúng format câu hỏi.</div></div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>C. Semantic Keywords & Content Body (P8–P16)</span><span>9 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="onpage" data-tags="gate new">
+            <input type="checkbox" id="chk-p8">
+            <div><div class="cl-top"><span class="code-badge">P8</span><span class="cl-title">Topical Coverage theo Attribute (Bỏ LSI)</span><span class="tag tag-gate">Hiệu quả nhất</span><span class="tag tag-new">Bỏ % LSI</span></div>
+            <div class="cl-desc">Audit Top 10 → phủ đủ mọi <strong>attribute/entity MANDATORY</strong> của consensus + <strong>≥ 1 attribute Information Gain</strong>. Chấm theo attribute, không chấm theo <code>%</code> từ khóa/LSI của tool.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p9">
+            <div><div class="cl-top"><span class="code-badge">P9</span><span class="cl-title">EAV Density Verify trên CMS</span></div>
+            <div class="cl-desc">Kiểm tra & bổ sung trực tiếp trên CMS thực tế để mỗi paragraph có <code>≥ 1</code> câu E-A-V đo lường được.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p10">
+            <div><div class="cl-top"><span class="code-badge">P10</span><span class="cl-title">Distribution Semantics (Macro / Micro)</span></div>
+            <div class="cl-desc">Macro terms rải đều toàn bài; Micro terms chỉ nằm đúng section H2 liên quan, không tràn sang mục khác.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p11">
+            <div><div class="cl-top"><span class="code-badge">P11</span><span class="cl-title">Word Relationships (5 loại)</span></div>
+            <div class="cl-desc">Đủ 5 quan hệ từ: <strong>Synonyms</strong> (≥3–4 biến thể có từ thường), <strong>Hypernym–Hyponym</strong>, <strong>Meronym–Holonym</strong>, <strong>Antonyms</strong> (Supplement/YMYL), <strong>Co-hyponyms</strong>.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p12">
+            <div><div class="cl-top"><span class="code-badge">P12</span><span class="cl-title">Co-occurrence, Proximity & Anchor Segments</span></div>
+            <div class="cl-desc">Đặt <code>Entity + Attribute</code> cùng 1 câu; dùng Anchor Segments và Context Qualifiers nối mạch giữa các câu.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p13">
+            <div><div class="cl-top"><span class="code-badge">P13</span><span class="cl-title">N-gram Phrase-level (Unique per Section)</span></div>
+            <div class="cl-desc">Mỗi H2 có bộ bi-gram / tri-gram đặc trưng riêng; tách macro n-gram ≠ micro n-gram (không chấm mật độ %).</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="new">
+            <input type="checkbox" id="chk-p14">
+            <div><div class="cl-top"><span class="code-badge">P14</span><span class="cl-title">Bold Policy — Dùng &lt;strong&gt;, Cấm &lt;b&gt;</span><span class="tag tag-new">Vá 29/08</span></div>
+            <div class="cl-desc">Bold câu trả lời trọng tâm + 2–3 biến thể bằng thẻ <code>&lt;strong&gt;</code> (<strong>cấm <code>&lt;b&gt;</code></strong>); không bold thuật ngữ trần; <code>&lt;em&gt;</code> từ ngoại. <strong>Không áp quota cứng số lần bold</strong> (tham khảo ~5–8 lần/1.800 từ).</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p15">
+            <div><div class="cl-top"><span class="code-badge">P15</span><span class="cl-title">Featured Snippet Optimization</span></div>
+            <div class="cl-desc">Format khớp FS trên SERP, density ≥ top-0, bold câu trả lời L0 (mốc ~40–60 từ / 320 ký tự là heuristic).</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="new">
+            <input type="checkbox" id="chk-p16">
+            <div><div class="cl-top"><span class="code-badge">P16</span><span class="cl-title">Keyword trong 100 Chữ Đầu</span><span class="tag tag-new">Bỏ ép 100 chữ cuối</span></div>
+            <div class="cl-desc">Central Entity + keyword chính trong <strong>100 chữ đầu</strong>; đoạn 2 dùng synonyms. Không ép nhồi keyword ở 100 chữ cuối hay trong mọi H2.</div></div>
+          </div>
+        </div>
+
+        <div class="group-title"><span>D. Link, Hình Ảnh & Technical Onpage (P17–P23)</span><span>7 items</span></div>
+        <div class="cl-list">
+          <div class="cl-item" data-group="onpage" data-tags="new">
+            <input type="checkbox" id="chk-p17">
+            <div><div class="cl-top"><span class="code-badge">P17</span><span class="cl-title">Contextual Bridge & Internal Link (Bỏ Quota Cứng)</span><span class="tag tag-new">Bỏ quota IL</span></div>
+            <div class="cl-desc">Cầu nối <code>How/RQ</code> Main → Supplement; justify 1–3 câu trước link; anchor = seed query/biến thể trang đích; ưu tiên Supplement (Main chỉ vùng <code>MC1–MC5</code>). Không áp quota cứng 3–8 hay 5–10 link.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="new">
+            <input type="checkbox" id="chk-p18">
+            <div><div class="cl-top"><span class="code-badge">P18</span><span class="cl-title">Trích Nguồn & External Link</span><span class="tag tag-new">Bỏ quota EL</span></div>
+            <div class="cl-desc"><strong>Nêu tên nguồn ngay trong câu</strong>; không áp quota link ngoài — chỉ gắn link ngoài khi người đọc thực sự cần mở trang nguồn; cấm link đối thủ; <code>rel="nofollow"</code> với affiliate.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p19">
+            <div><div class="cl-top"><span class="code-badge">P19</span><span class="cl-title">Image File Naming</span></div>
+            <div class="cl-desc">Tên file tả đúng nội dung ảnh (<code>3–5</code> cụm, tên riêng viết đủ), gạch ngang, viết thường, không dấu.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="nc">
+            <input type="checkbox" id="chk-p20">
+            <div><div class="cl-top"><span class="code-badge">P20</span><span class="cl-title">Alt, Caption, WebP & Cấm Ảnh AI Giả Thật</span><span class="tag tag-nc">CP-N7 Mức 3</span></div>
+            <div class="cl-desc">Alt tả đúng ảnh (Entity + Attribute + Action + context, không nhồi keyword); Caption ≠ Alt; <code>.webp &lt; 150KB</code>, inline max <code>1200px</code>, <code>lazy</code> (trừ LCP), rõ <code>width/height</code>. Cấm ảnh AI giả người thật/sản phẩm thật.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="new">
+            <input type="checkbox" id="chk-p21">
+            <div><div class="cl-top"><span class="code-badge">P21</span><span class="cl-title">Clean Code, Semantic HTML5 & 0 AI Footprint</span><span class="tag tag-new">v1.4 · 05/11</span></div>
+            <div class="cl-desc">HTML5 chuẩn (<code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;time&gt;</code>), không nhảy cấp heading, kiểm ARIA/keyboard; <strong>0 comment quy trình / footprint AI lọt ra view-source</strong>.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p22">
+            <div><div class="cl-top"><span class="code-badge">P22</span><span class="cl-title">Function Web, Mobile UX & Creative Function</span></div>
+            <div class="cl-desc">Kiểm thực tế CTA, form, TOC, bộ lọc trên cả Desktop & Mobile (function hỏng = tín hiệu âm); đề xuất build công cụ tương tác nếu SERP top có hoặc đường <code>utility</code> được duyệt.</div></div>
+          </div>
+          <div class="cl-item" data-group="onpage" data-tags="">
+            <input type="checkbox" id="chk-p23">
+            <div><div class="cl-top"><span class="code-badge">P23</span><span class="cl-title">Prompt Tối Ưu Onpage 2 Bước</span></div>
+            <div class="cl-desc">Step 1 Extract (macro/micro/entities/attributes/n-grams/facts Top 10) → Step 2 Audit coverage & bổ sung chỗ còn thiếu trước khi publish.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GEO / AI SEARCH -->
+    <section class="section" id="sec-geo">
+      <div class="section-head">
+        <div>
+          <h2>6. Checklist GEO / AI Search (`AX1–AX7` & Bộ BÀI `/12`: `GE-16..GE-27`)</h2>
+          <p>Chấm riêng ngoài thang /39 Onpage và ngoài 66đ Audit. Mục tiêu: trở thành Core Source được AI Overviews, Google AI Mode, ChatGPT Search & Perplexity trích dẫn lặp lại.</p>
+        </div>
+        <span class="sec-pill">GEO · Bộ BÀI /12</span>
+      </div>
+      <div class="section-body">
+        <div class="cl-list">
+          <div class="cl-item" data-group="geo" data-tags="gate geo">
+            <input type="checkbox" id="chk-ge16">
+            <div><div class="cl-top"><span class="code-badge">GE-16 / AX2</span><span class="cl-title">Front-Load Value & Key-Facts Table</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">100–150 từ đầu trả lời thẳng, không storytelling intro; nội dung đắt nhất nằm trong <strong>30% đầu trang</strong>; bài informational chính có <strong>Key-Facts table</strong> (3–6 fact).</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="gate geo">
+            <input type="checkbox" id="chk-ge17">
+            <div><div class="cl-top"><span class="code-badge">GE-17 / AX7</span><span class="cl-title">Heading / Title / Meta ↔ Cluster Fan-out (≤ 4 Cluster)</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">1 trang = 1 câu hỏi chính; gom fan-out vào <code>≤ 4 cluster</code> (mỗi cluster thuộc CSI có ≥1 heading khớp); <strong>Title + Meta + URL slug</strong> mang từ vựng cluster; cluster ngoài CSI tách page QDP.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="gate geo">
+            <input type="checkbox" id="chk-ge18">
+            <div><div class="cl-top"><span class="code-badge">GE-18</span><span class="cl-title">Câu Đầu Sau Mọi Heading = Câu Trả Lời Đúng Pattern</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Subordinate Text theo 4 pattern (định nghĩa / how-to / so sánh verdict trước / yes-no), đủ E-A-V (<code>~40–75 từ</code> tham khảo), giữ điều kiện/độ bất định cần thiết để câu đúng.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="gate geo">
+            <input type="checkbox" id="chk-ge19">
+            <div><div class="cl-top"><span class="code-badge">GE-19 / AX1</span><span class="cl-title">Chunk Self-Containment (Chuẩn Chunk GTV)</span><span class="tag tag-gate">G-BÀI</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Cắt rời mỗi H2 vẫn đủ Entity + context + claim; cấm đại từ hồi chỉ xuyên section; khối ý <code>&lt; ~200 từ</code>; heading tổ tiên có nghĩa; mỗi câu S-V-O tự đứng.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge20">
+            <div><div class="cl-top"><span class="code-badge">GE-20</span><span class="cl-title">Mật Độ EAV & Câu S-V-O Quotable</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Đạt <code>≥ 3 EAV / 100 từ</code> ở L0; con số nằm trong câu S-V-O trích dẫn được nguyên văn; cover đủ ý rồi dừng, không viết lan man.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge21">
+            <div><div class="cl-top"><span class="code-badge">GE-21</span><span class="cl-title">Quote Nguồn · Số Liệu · Cite Sau Claim (Nguồn + Năm)</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Mỗi con số truy được <strong>nguồn + năm/tháng</strong> ngay trong câu hoặc câu liền kề. Theo domain: factual → cite nguồn · quan điểm/pháp lý → số liệu · kể chuyện/lịch sử → quote nguồn.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo nc">
+            <input type="checkbox" id="chk-ge22">
+            <div><div class="cl-top"><span class="code-badge">GE-22</span><span class="cl-title">Non-Commodity Signal (Thứ Chỉ Site Này Có)</span><span class="tag tag-geo">GEO</span><span class="tag tag-nc">Non-Commodity</span></div>
+            <div class="cl-desc">Có dữ liệu gốc (<code>original_data</code>), test thật (<code>first_hand</code>), case thật, ảnh tự làm; vượt qua bài test ngược "tóm tắt Top SERP bằng AI không thể ra bài này".</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge23">
+            <div><div class="cl-top"><span class="code-badge">GE-23 / AX6</span><span class="cl-title">Passage Verifiability</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Mỗi claim quan trọng nằm dưới heading khớp cluster, phát biểu bằng 1 câu quotable dùng đúng từ vựng câu trả lời kỳ vọng để vượt pha verify citation của AI.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge24">
+            <div><div class="cl-top"><span class="code-badge">GE-24</span><span class="cl-title">Freshness Thật (Cấm Date-Spoofing)</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Cập nhật dữ liệu thật theo chu kỳ ngành (commercial ~30 ngày, thông thường 6–12 tháng hoặc theo sự kiện); cấm đổi ngày đăng giả hoặc sửa năm hàng loạt không đổi nội dung.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge25">
+            <div><div class="cl-top"><span class="code-badge">GE-25 / AX5</span><span class="cl-title">Blur Test 50% & Không Giấu Nội Dung Trong Tab/JS</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Làm mờ 50% ảnh chụp màn hình vẫn nhận ra topic + chức năng trang; bảng giá, thông số, FAQ quan trọng render HTML tĩnh, không giấu sau tab/accordion bắt click mới tải DOM.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo nc">
+            <input type="checkbox" id="chk-ge26">
+            <div><div class="cl-top"><span class="code-badge">GE-26</span><span class="cl-title">Page-Type Fit & Guardrail Listicle</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Không tự xếp mình #1 thiếu phương pháp, không tự bịa AggregateRating; bài top list viết khách quan kèm E-E-A-T và củng cố thêm bằng 3rd-party mentions / offsite consensus.</div></div>
+          </div>
+          <div class="cl-item" data-group="geo" data-tags="geo">
+            <input type="checkbox" id="chk-ge27">
+            <div><div class="cl-top"><span class="code-badge">GE-27 / AX3–AX4</span><span class="cl-title">AIO Counter-Positioning & Bot Access Hygiene</span><span class="tag tag-geo">GEO</span></div>
+            <div class="cl-desc">Đối chiếu câu trả lời AI hiện tại để bổ sung facts bị thiếu; đảm bảo canonical sạch, đã index, không chặn nhầm <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Bingbot</code>.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: TIER 2, TIER 3, AUDIT 66PT & QUALITY LAB -->
+    <section class="section" id="sec-audit">
+      <div class="section-head">
+        <div>
+          <h2>7. Tier 2 (Theo Dự Án), Audit 66 Điểm, E-E-A-T Aleyda & Content Quality Lab</h2>
+          <p>Dùng cho bài flagship / Quality Node, dự án YMYL/E-com và rà soát cứu các dự án rớt top hoặc đang đạt KPI nhưng tiềm ẩn rủi ro.</p>
+        </div>
+        <span class="sec-pill">Tier 2–3 · Lead Audit</span>
+      </div>
+      <div class="section-body">
+        <div class="cl-list">
+          <div class="cl-item" data-group="audit" data-tags="">
+            <input type="checkbox" id="chk-a1">
+            <div><div class="cl-top"><span class="code-badge">TIER 2</span><span class="cl-title">Kích Hoạt Đúng Profile Dự Án Tại Kickoff (T2-O/W/P)</span></div>
+            <div class="cl-desc"><strong>YMYL:</strong> byline + bio chuyên gia, nguồn peer-reviewed, không overclaim Title/Meta · <strong>International/Science:</strong> Dual Measurement (<code>70 lbs (31.75 kg)</code>) · <strong>E-commerce:</strong> Product Carousel, Comparison Table, Visual Centerpiece ≥60% & H1 ≥36px · <strong>SCN &gt;10 bài:</strong> kiểm nhất quán Central Entity, định nghĩa & internal link Root → Seed → Node.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="">
+            <input type="checkbox" id="chk-a2">
+            <div><div class="cl-top"><span class="code-badge">AUDIT 66Đ</span><span class="cl-title">Full Semantic Audit — Mục Tiêu Flagship ≥ 50 / 66 Điểm</span></div>
+            <div class="cl-desc">5 cấu phần: <strong>Structural (12đ)</strong> + <strong>Semantic (12đ)</strong> + <strong>Writing Quality (16đ)</strong> + <strong>E-E-A-T (16đ)</strong> + <strong>Helpful Content (10đ)</strong>. Hai lớp chấm riêng không cộng vào 66đ: <strong>Humanness (`/42`)</strong> và <strong>GEO Bộ BÀI (`/12`)</strong>.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="new">
+            <input type="checkbox" id="chk-a3">
+            <div><div class="cl-top"><span class="code-badge">E-E-A-T 83</span><span class="cl-title">Checklist E-E-A-T Aleyda Solis (83 Check, 5 Trạng Thái)</span><span class="tag tag-new">Mới 02/11</span></div>
+            <div class="cl-desc">Chấm đúng 4 scope (Page, Site, Template, Workflow) với 5 trạng thái — <strong>tách rạch ròi <code>CANNOT-VERIFY</code> khỏi <code>Does not meet</code></strong> (không chấm 0 điểm oan khi thiếu bằng chứng) và mọi verdict đều có evidence đi kèm.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="gate new nc">
+            <input type="checkbox" id="chk-a4">
+            <div><div class="cl-top"><span class="code-badge">CLAIMS</span><span class="cl-title">Chặn Claim Rủi Ro (content-quality-lab)</span><span class="tag tag-gate">Chặn rủi ro</span><span class="tag tag-new">v1.3.0</span></div>
+            <div class="cl-desc">Quét và xử lý sạch các câu: <strong>cam kết hoàn tiền / bảo đảm KPI / thứ hạng</strong> không khớp hợp đồng; tự xếp hạng <em>"#1", "hàng đầu", "tốt nhất"</em> không nguồn; số liệu không nguồn; số lệch bảng fact chuẩn của công ty.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="new nc">
+            <input type="checkbox" id="chk-a5">
+            <div><div class="cl-top"><span class="code-badge">EFFORT</span><span class="cl-title">Đo Effort Thật (original_data & first_hand)</span><span class="tag tag-new">Pilot 19/10</span><span class="tag tag-nc">Non-Commodity</span></div>
+            <div class="cl-desc"><code>original_data</code> = số đo từ dự án, phép thử, khảo sát của chính bên đăng (không tính số quy mô "550+ dự án" hay bảng giá); <code>first_hand</code> = kể việc tự làm và kết quả đã xảy ra. Bỏ đo Information Gain bằng khoảng cách embedding.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="gate new">
+            <input type="checkbox" id="chk-a6">
+            <div><div class="cl-top"><span class="code-badge">REWRITE</span><span class="cl-title">Kiểm An Toàn Khi Refresh / Viết Lại Bài Đang Có Click</span><span class="tag tag-gate">An toàn traffic</span><span class="tag tag-new">v1.3.0</span></div>
+            <div class="cl-desc">So từng đoạn cũ ↔ mới trước khi đăng: không làm mất fact/số liệu/tên riêng đang đúng, không thêm cam kết rủi ro mới, không phá passage đang khớp query mang click GSC.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="new">
+            <input type="checkbox" id="chk-a7">
+            <div><div class="cl-top"><span class="code-badge">CWV &amp; SCHEMA</span><span class="cl-title">Core Web Vitals Mới &amp; Guardrail Schema</span><span class="tag tag-new">INP &lt;200ms</span></div>
+            <div class="cl-desc"><code>LCP &lt; 2.5s</code> · <strong><code>INP &lt; 200ms</code></strong> · <code>CLS &lt; 0.1</code>. Schema nâng cao (<code>sameAs</code>, <code>mainEntityOfPage</code>) dùng để làm rõ thực thể/rendering — không kỳ vọng schema tự tăng AI citation; không làm FAQ/HowTo để săn rich result.</div></div>
+          </div>
+          <div class="cl-item" data-group="audit" data-tags="new">
+            <input type="checkbox" id="chk-a8">
+            <div><div class="cl-top"><span class="code-badge">AI + SPAM</span><span class="cl-title">Gate AI + Spam (8 Check) &amp; Review 3 Tầng Random</span><span class="tag tag-new">v1.3.0</span></div>
+            <div class="cl-desc">Bài làm có sự hỗ trợ của AI hoặc theo template phải qua 8 check <code>AI01–04, CP01, CP04, CP07, CP09</code>; Lead chấm lại random <strong>25–30%</strong> bài toàn team, gắn cờ KPI nếu độ lệch Self Score vs Lead Score lớn.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: RETIRED RULES & FEEDBACK TEMPLATES -->
+    <section class="section" id="sec-retired">
+      <div class="section-head">
+        <div>
+          <h2>8. Luật Cũ Đã Bãi Bỏ & Mẫu Feedback Chuẩn SEO ↔ Content</h2>
+          <p>Dùng ngay 2 bảng dưới khi họp chấn chỉnh team: thống nhất bỏ các luật lỗi thời và chuẩn hóa cách góp ý để hết lỗi "sửa rồi mà vẫn chưa đạt".</p>
+        </div>
+        <span class="sec-pill">Áp dụng ngay</span>
+      </div>
+      <div class="section-body">
+        <div class="group-title"><span>A. Các luật cũ đã bãi bỏ (Cấm lấy để bắt lỗi nhau)</span><span>Retired Rules</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42%">Luật cũ (Không còn áp dụng)</th>
+                <th>Chuẩn mới thay thế (Áp dụng hiện tại)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Cap mỗi section <code>≤ 375 từ</code> hoặc cap theo số token cố định</td><td><strong>Chuẩn chunk GTV (`GE-19`):</strong> Không cap H2; 1 heading = 1 facet tự đứng; khối ý <code>&lt; ~200 từ</code>.</td></tr>
+              <tr><td>Quota độ dài câu `W13` (bắt buộc trộn 3–8 / 10–15 / 20–30 từ mỗi đoạn)</td><td><strong>Độ dài câu theo ý (`SOP v4.3`):</strong> Mỗi câu 1 ý trọn vẹn, đoạn ≥4 câu không đều nhau, cấm câu cụt.</td></tr>
+              <tr><td>Viết sẵn <code>Câu mở</code> dài 40–60 từ trong ngoặc kép ở AM</td><td><strong>Câu mở dạng ý `≤ 30 từ`, không ngoặc kép (`SOP v4.1`)</strong> để writer viết đúng giọng mẫu.</td></tr>
+              <tr><td>Đếm <code>% LSI</code> theo tool (Surfer/NeuronWriter) để chấm Onpage</td><td><strong>Bỏ khái niệm LSI (`P8`):</strong> Chấm phủ attribute/entity MANDATORY Top 10 + ≥1 Information Gain.</td></tr>
+              <tr><td>Quota cứng <code>3–8</code> / <code>5–10</code> internal link, <code>2–4</code> external link, <code>1–2</code> câu hỏi tu từ/section</td><td><strong>Bỏ mọi quota số đếm cứng</strong> — đặt theo cột F, ngữ cảnh thực tế và nhu cầu người đọc.</td></tr>
+              <tr><td>Bắt buộc nhồi keyword ở 100 chữ cuối &amp; trong mọi H2; dùng <code>&lt;b&gt;</code></td><td>Tập trung keyword/Central Entity trong <strong>100 chữ đầu</strong>; bold chỉ dùng <code>&lt;strong&gt;</code>, cấm <code>&lt;b&gt;</code>.</td></tr>
+              <tr><td>Tối ưu FAQPage / HowTo Schema để ăn Rich Result trên SERP</td><td>Google đã gỡ HowTo (09/2023) &amp; <strong>FAQ rich result (07/05/2026)</strong>; chỉ giữ FAQ khi user thật sự hỏi.</td></tr>
+              <tr><td>Đo Information Gain bằng độ lệch embedding so với pool</td><td>Bỏ (AUC 0,52–0,55); đo bằng bằng chứng <strong>effort thật</strong> (<code>original_data</code>, <code>first_hand</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group-title"><span>B. Mẫu Comment Feedback Chuẩn (Thay cho góp ý cảm tính)</span><span>SEO ↔ Content</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:28%">Tình huống lỗi</th>
+                <th style="width:26%">❌ Cách góp ý cũ (Gây sửa hời hợt)</th>
+                <th>✅ Mẫu comment chuẩn SOP v4 (Tự tính điểm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Thiếu bằng chứng / số thật ở bài pillar</td>
+                <td>"Bài viết còn hơi chung chung, thêm case thực tế vào nhé."</td>
+                <td><code>Chặn · O16 / G-HE-01 · Bổ sung ít nhất 1 mục Human effort "Đã có" ở hàng H1 (số đo dự án hoặc ảnh chụp thật của khách) — vì bài pillar thiếu Lớp B sẽ bị xếp commodity.</code></td>
+              </tr>
+              <tr>
+                <td>Viết trải nghiệm giả</td>
+                <td>"Đoạn này nghe hơi AI, sửa lại tự nhiên hơn."</td>
+                <td><code>Chặn · W15 · Gỡ hoặc bổ sung nguồn thật cho câu "Sau 30 ngày thử nghiệm..." — vì không có mục Human effort tương ứng ở hàng H1 (effort giả).</code></td>
+              </tr>
+              <tr>
+                <td>Đoạn mở đầu dài dòng, lạc intent</td>
+                <td>"Mở bài dài quá, rút ngắn lại đi."</td>
+                <td><code>Chặn · W1 / GE-16 · Xóa 2 đoạn bối cảnh chung đầu bài, trả lời thẳng câu hỏi chính trong 100–150 từ đầu và thêm Key-Facts table 4 dòng — vì đang vi phạm gate G-BÀI.</code></td>
+              </tr>
+              <tr>
+                <td>Từ ngữ Hán-Việt / AI dày đặc</td>
+                <td>"Đọc vẫn cứng, humanize lại nhé."</td>
+                <td><code>Nên · W10 / W7 · Thay các cụm "tối ưu hóa toàn diện, đóng vai trò then chốt" bằng từ thường (tu_kho_lint đang 34/1000 tiếng, vượt mốc đỏ 30) — giữ nguyên chủ-vị và link nội bộ.</code></td>
+              </tr>
+              <tr>
+                <td>Tự phong #1 / cam kết rủi ro</td>
+                <td>"Sửa câu này nhẹ lại chút."</td>
+                <td><code>Chặn · Claims · Bỏ cụm "đơn vị số 1 thị trường, cam kết lên top 100%" — vi phạm claim-guard (tự xếp hạng không nguồn &amp; cam kết không khớp hợp đồng).</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: SEMANTIC GLOSSARY WITH REAL EXAMPLES -->
+    <section class="section" id="sec-glossary">
+      <div class="section-head">
+        <div>
+          <h2>9. Từ Điển Thuật Ngữ Content Semantic (Liên Tưởng Thực Tế Trên Trang Web)</h2>
+          <p>Giải thích 22 thuật ngữ cốt lõi bằng tiếng Việt dễ hiểu, chỉ rõ <b>nằm ở vị trí nào trong bài</b> và lấy ví dụ trực tiếp từ 2 trang thực tế: <code>phelieusonbau.vn/khu-vuc/ca-mau/</code> (dịch vụ) &amp; <code>indochinalight.com/collections/wabi-sabi-pendant-lights</code> (E-com collection).</p>
+        </div>
+        <span class="sec-pill">22 thuật ngữ · Kèm ví dụ thật</span>
+      </div>
+      <div class="section-body">
+
+        <div class="alert alert-green">
+          <strong class="alert-title">Bản đồ vị trí nhanh: Khi mở 1 bài dịch vụ lên review, từng thuật ngữ nằm ở đâu?</strong>
+          Đọc từ trên xuống dưới theo thứ tự mắt người dùng quét trang (lấy mốc trang <code>phelieusonbau.vn/khu-vuc/ca-mau/</code>):
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="anatomy-box">
+            <div class="ana-zone">1. Đầu trang (Title · H1 · 150 từ đầu)</div>
+            <div class="ana-terms">Macro Context · Main Predicate · General Summary · Concordance · GE-16</div>
+            <div class="ana-ex">H1 chốt chủ đề + hành động chính; đoạn mở đầu trả lời thẳng ai làm, làm gì, điều kiện nào (500 kg / 100 kg, cân tại chỗ).</div>
+          </div>
+          <div class="anatomy-box">
+            <div class="ana-zone">2. Xương sống bài (Toàn bộ H2 → H3)</div>
+            <div class="ana-terms">Contextual Hierarchy · Scope Containment · Same Predicate · Contextual Vector · Fan-out</div>
+            <div class="ana-ex">Giá → 5 loại phế liệu (5 H3 con) → Khu vực/KCN → Lý do chọn → Quy trình 6 bước → Dự án thật.</div>
+          </div>
+          <div class="anatomy-box">
+            <div class="ana-zone">3. Mở đầu &amp; Thân mỗi mục H2 / H3</div>
+            <div class="ana-terms">L0 Answer-First · Subordinate Text · Parent Summary · E-A-V · U/R/R · Chunk &lt;200 từ · Micro Terms</div>
+            <div class="ana-ex">Câu 1 trả lời thẳng heading; đủ số đo E-A-V; cắt rời H3 Inox hay Đồng ra vẫn tự hiểu trọn nghĩa.</div>
+          </div>
+          <div class="anatomy-box">
+            <div class="ana-zone">4. Cuối trang &amp; Bằng chứng (Supplement)</div>
+            <div class="ana-terms">RQ · Contextual Bridge · Lớp A / Lớp B · Human Effort · Claim-Guard · FAQ thật</div>
+            <div class="ana-ex">Tool kiểm tra lô hàng (Lớp A), ảnh phiếu cân thực địa (Lớp B), mục Hoa hồng 70tr (đổi predicate → cuối bài), link Bạc Liêu cũ, 5 FAQ thật.</div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table id="glossaryTable">
+            <thead>
+              <tr>
+                <th style="width:20%">Thuật ngữ &amp; Vị trí nằm trong bài</th>
+                <th style="width:28%">Giải thích đời thường (Là gì?)</th>
+                <th style="width:52%">Ví dụ thực tế (<code>phelieusonbau.vn/khu-vuc/ca-mau/</code> &amp; <code>indochinalight.com</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">1. Contextual Hierarchy &amp; Scope Containment</div>
+                  <span class="gloss-loc">📍 Cây H1 → H2 → H3</span>
+                </td>
+                <td><b>Cây phân cấp logic</b> của các tiêu đề: H2 là nhánh con trực tiếp của H1; H3 là chi tiết nằm <b>gọn trong phạm vi H2</b>, tuyệt đối không rộng hơn H2 (Scope Containment) và không nhảy cấp H1→H3.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> H1 <i>Thu mua phế liệu Cà Mau</i> → H2 <i>Các loại phế liệu Sơn Báu thu mua tại Cà Mau</i> → 5 H3 con nằm gọn bên trong: <i>Sắt thép, Đồng, Nhôm, Inox, Máy móc công nghiệp cũ</i>.</div>
+                  <div class="ex-bad"><b>❌ Sai:</b> Dưới H2 <i>Các loại phế liệu tại Cà Mau</i> lại nhét H3 <i>Tác động của tái chế kim loại tới môi trường toàn cầu</i> (H3 rộng hơn H2, vỡ cấu trúc).</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">2. Same Predicate (Main Predicate)</div>
+                  <span class="gloss-loc">📍 Title · H1 · Tất cả H2 Main</span>
+                </td>
+                <td><b>"Vị ngữ / Mục đích hành động xuyên suốt"</b> của trang. Mọi H2 phần Main Content phải phục vụ đúng 1 mục đích chính đó; phần nào đổi mục đích thì đẩy xuống Supplement (cuối bài) hoặc tách trang khác.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> Predicate chính = <b>"thu mua phế liệu cho người cần bán tại Cà Mau"</b> → chuỗi H2 Main đều bám sát (Bảng giá · Các loại · Khu vực · Lý do chọn · Quy trình · Dự án đã mua). Mục <i>"Nhận hoa hồng đến 70 triệu"</i> đổi predicate sang <b>người giới thiệu</b> nên đặt ở cuối bài (Supplement) là rất đúng!</div>
+                  <div class="ex-bad"><b>❌ Lệch Predicate (Indochinalight):</b> Trang Collection <code>/collections/wabi-sabi-pendant-lights</code> có predicate là <b>"chọn mua đèn thả Wabi-Sabi"</b> — nếu viết dài dòng hướng dẫn <i>"Lịch sử triết lý Wabi-Sabi Nhật Bản"</i> hay <i>"Cách tự làm đèn DIY"</i> ngay đầu trang là lệch predicate, làm loãng intent mua hàng.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">3. Macro Context vs Source Context</div>
+                  <span class="gloss-loc">📍 Toàn bài (Macro) · Góc nhìn Brand (Source)</span>
+                </td>
+                <td><b>Macro Context</b> = chủ đề chính của bài viết này (phản ánh ở Title + H1).<br><b>Source Context</b> = bản sắc &amp; mô hình kinh doanh của website (bán gì, phục vụ ai, khác gì đối thủ).</td>
+                <td>
+                  <div class="ex-good"><b>✅ Trên trang Cà Mau:</b> Macro Context = <i>Dịch vụ thu mua phế liệu tại Cà Mau</i>. Source Context = <i>Sơn Báu chỉ chuyên lô công nghiệp lớn (≥500 kg, đồng ≥100 kg), không mua ve chai hộ gia đình nhỏ lẻ, có cân kiểm định &amp; dọn kho</i> → mọi mục trong bài đều phản ánh rõ năng lực thật này.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">4. Central Entity vs Main Entity</div>
+                  <span class="gloss-loc">📍 Xuyên toàn site (Central) · Trọng tâm bài (Main)</span>
+                </td>
+                <td><b>Central Entity</b> = thực thể lõi gắn với toàn bộ website/cụm chủ đề.<br><b>Main Entity</b> = thực thể cụ thể mà riêng URL này đang nói tới.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Trên trang Cà Mau:</b> Central Entity toàn site = <i>Dịch vụ thu mua phế liệu (Phế Liệu Sơn Báu)</i>; Main Entity bài này = <i>Thu mua phế liệu tại Cà Mau</i> (gắn cụm thực thể địa phương: KCN Khánh An, Sông Đốc, Cụm Khí – Điện – Đạm Cà Mau).</div>
+                  <div class="ex-good"><b>✅ Trên Indochinalight:</b> Central Entity = <i>Natural / Handmade Pendant Lights (IndochinaLight)</i>; Main Entity trang collection = <i>Wabi-Sabi Pendant Lights</i>.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">5. Contextual Vector &amp; Concordance</div>
+                  <span class="gloss-loc">📍 Thứ tự H2 từ đầu → cuối &amp; Intro</span>
+                </td>
+                <td><b>Contextual Vector</b> = đường đi câu hỏi tự nhiên của người đọc (đọc nối các H2 phải thấy mạch logic, không sắp xếp ngẫu nhiên).<br><b>Concordance</b> = thứ tự nhắc ý ở Intro khớp đúng thứ tự H2 bên dưới.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Vector tốt (Cà Mau):</b> Người bán phế liệu luôn hỏi lần lượt: <i>Giá bao nhiêu? → Mua loại nào? → Có xuống KCN/cảng cá chỗ tôi không? → Có uy tín không? → Gọi bán ra sao? → Đã làm ca nào ở Cà Mau chưa?</i></div>
+                  <div class="ex-bad"><b>⚠️ Chỗ cần chú ý (Cà Mau):</b> Ngay sau đoạn 1 trả lời rất gọn, trang chen 2 đoạn tả địa lý Cà Mau (diện tích 7.942 km², 418.000 ha tôm) trước bảng giá → dễ làm loãng mạch nếu kéo dài 150 từ đầu; thông tin địa lý nên nén gọn gắn vào mục Khu vực/Đặc thù.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">6. General Summary (Intro) &amp; GE-16</div>
+                  <span class="gloss-loc">📍 100–150 từ đầu tiên dưới H1</span>
+                </td>
+                <td>Đoạn mở bài tổng hợp vừa có <b>Extractive</b> (trích fact/số liệu thật của bài) vừa có <b>Abstractive</b> (câu tóm gọn định hướng người đọc), <b>trả lời thẳng ngay câu 1</b>, không mở kiểu kể chuyện/bối cảnh chung.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau — P1):</b> <i>"Sơn Báu tới tận nhà xưởng, công trình và khu công nghiệp tại Cà Mau để mua sắt thép, đồng, nhôm, inox, máy móc cũ. Nhận lô từ 500 kg, đồng từ 100 kg. Cân tại chỗ, trả tiền trước khi xe rời đi."</i> — Ngắn, đủ entity, có số liệu thật, chốt thẳng intent.</div>
+                  <div class="ex-bad"><b>❌ Lỗi AI hay mắc:</b> <i>"Trong bối cảnh kinh tế Cà Mau ngày càng phát triển mạnh mẽ, nhu cầu thanh lý phế liệu đóng vai trò vô cùng quan trọng..."</i> → Vòng vo, dính Nuke Words, rớt GE-16 ngay lập tức.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">7. L0 Answer-First &amp; Subordinate Text Match</div>
+                  <span class="gloss-loc">📍 Câu đầu tiên ngay dưới MỌI H2 / H3</span>
+                </td>
+                <td><b>L0</b> = câu/đoạn trả lời trực tiếp ngay dưới heading (~40–75 từ tham khảo).<br><b>Subordinate Text Match</b> = kiểu câu trả lời phải khớp đúng dạng câu hỏi của heading (Hỏi "Có không?" → "Có/Không..."; Hỏi "Quy trình" → "Gồm N bước...").</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> H2 <i>"Quy trình thu mua phế liệu tận nơi tại Cà Mau"</i> → Câu 1: <i>"Quy trình thu mua phế liệu tại Cà Mau gồm 6 bước, áp dụng cho lô từ 500 kg..."</i>. FAQ <i>"Có thu mua tại nhà máy thủy sản không?"</i> → <i>"Có. Sơn Báu thu mua..."</i></div>
+                  <div class="ex-bad"><b>⚠️ Chưa sắc (Cà Mau):</b> H2 <i>"Bảng giá thu mua phế liệu Cà Mau hôm nay"</i> → Câu 1 viết <i>"Bảng giá... được cập nhật thường xuyên theo biến động..."</i> (chưa có giá), câu 2 mới nêu <i>"từ khoảng 22.000đ đến 460.000đ/kg"</i> (vừa trễ L0 vừa dính từ mơ hồ "khoảng").</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">8. Parent Heading = General Summary (W20)</div>
+                  <span class="gloss-loc">📍 Đoạn ngắn giữa H2 cha và H3 con đầu tiên</span>
+                </td>
+                <td>Khi một H2 có nhiều H3 con, <b>không được nhảy thẳng từ H2 xuống H3</b>. Phải có 1 đoạn tóm tắt tổng quan ngay dưới H2 và gọi tên trước các H3 theo đúng thứ tự.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Mẫu mực (Cà Mau):</b> Dưới H2 <i>"Các loại phế liệu Sơn Báu thu mua tại Cà Mau"</i> có ngay đoạn tóm tắt: <i>"Sơn Báu thu mua 5 nhóm phế liệu tại Cà Mau: Sắt thép, đồng, nhôm, inox và máy móc công nghiệp cũ. Lô từ 500 kg (riêng đồng từ 100 kg)..."</i> → rồi mới mở đúng 5 H3 theo thứ tự đó.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">9. E-A-V (Entity – Attribute – Value)</div>
+                  <span class="gloss-loc">📍 Mỗi đoạn văn chính (≥1 EAV/đoạn; ≥3/100 từ ở L0)</span>
+                </td>
+                <td>Cấu trúc thông tin Google &amp; AI đọc được: <b>Thực thể (E) + Thuộc tính (A) + Giá trị đo được (V)</b>. Giúp câu có dữ kiện thật thay vì tính từ sáo rỗng.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> <b>[E: Đồng cáp tại Cà Mau]</b> + <b>[A: đơn giá thu mua]</b> + <b>[V: đến 460.000đ/kg]</b>; <b>[E: Inox nhà máy tôm Cà Mau]</b> + <b>[A: mác thép]</b> + <b>[V: 304, 316]</b>.</div>
+                  <div class="ex-bad"><b>❌ Rỗng EAV (AI hay viết):</b> <i>"Đèn thả Wabi-Sabi của chúng tôi có thiết kế tinh tế, chất liệu cao cấp, mang lại không gian ấm cúng tuyệt vời."</i> → Phải đổi thành: chất liệu <b>mây tre tự nhiên đan tay</b>, đường kính <b>16–24 inch</b>, đui <b>E26 chuẩn UL</b>.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">10. Unique → Root → Rare (U/R/R)</div>
+                  <span class="gloss-loc">📍 Thứ tự câu TRONG 1 đoạn L0 (Intra-block)</span>
+                </td>
+                <td>Trong đoạn mở của 1 mục: <b>Câu 1 nói điểm Unique</b> (chỉ thực thể/ngữ cảnh này có) → <b>Câu 2–3 nói điểm Root</b> (thông tin nền tảng) → <b>cuối đoạn nói Rare</b> (tình huống hiếm/ngoại lệ). <i>Lưu ý: Không dùng U/R/R để xáo thứ tự H2!</i></td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau — H3 Inox):</b><br>• <b>Unique:</b> Inox là nhóm mua nhiều nhất tại Cà Mau vì nhà máy chế biến hải sản dùng bàn, bồn rửa, ống vi sinh inox 304/316.<br>• <b>Root:</b> Nhận lô từ 500 kg, phân loại tại chỗ theo mác.<br>• <b>Rare:</b> Mác đặc chủng 340, 504, 630; cách thử nam châm trước khi báo giá.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">11. PQ (Preceding Questions) &amp; Layers (L0–L6)</div>
+                  <span class="gloss-loc">📍 Dòng "Câu hỏi cần trả lời" trong ô AM → Thân mỗi H2/H3</span>
+                </td>
+                <td><b>PQ</b> = chuỗi câu hỏi ngầm mà người đọc sẽ hỏi nối tiếp nhau trong 1 mục. <b>L0–L6</b> = thang độ sâu của câu trả lời (L0 Trả lời thẳng · L1 Khái niệm · L2 Cơ chế · L3 Bằng chứng · L4 Quy trình · L5 Ngoại lệ · L6 Hành động).</td>
+                <td>
+                  <div class="ex-good"><b>✅ Trên H2 Quy trình (Cà Mau):</b> Gồm mấy bước, mất bao lâu? <code>[L0/L4]</code> → Tối thiểu mấy kg mới đi xe? <code>[L5 ngoại lệ]</code> → Lô trên 1 tấn hoặc đầm tôm kênh rạch sâu xử lý ra sao? <code>[L2/L5]</code> → Gọi/nhắn Zalo bước 1 thế nào? <code>[L6]</code>.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">12. Distribution Semantics (Macro / Micro Terms)</div>
+                  <span class="gloss-loc">📍 Xuyên toàn bài (Macro) vs Riêng từng H2/H3 (Micro)</span>
+                </td>
+                <td><b>Macro terms</b> xuất hiện đều toàn bài để giữ chủ đề chính; <b>Micro terms</b> là từ vựng chuyên biệt chỉ nằm đúng H2/H3 tương ứng, không rải lung tung làm mờ ranh giới mục.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> Macro = <i>thu mua phế liệu, Cà Mau, Sơn Báu, cân tại chỗ</i>. Micro ở H3 Inox = <i>ống vi sinh, inox 304/316, thử nam châm</i>; Micro ở H3 Đồng = <i>dây điện cadivi, đồng cáp, đồng cháy, mô tơ</i>; Micro ở H2 Khu vực = <i>KCN Khánh An, Sông Đốc, Năm Căn</i>.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">13. Word Relationships (5 Quan Hệ Từ)</div>
+                  <span class="gloss-loc">📍 Rải tự nhiên trong thân bài &amp; H2/H3</span>
+                </td>
+                <td>5 mối liên kết ngữ nghĩa giúp Google hiểu bài viết đúng chuẩn chuyên gia: <b>Synonyms</b> (đồng nghĩa), <b>Hypernym–Hyponym</b> (cha–con), <b>Meronym</b> (bộ phận cấu thành), <b>Antonyms</b> (đối lập), <b>Co-hyponyms</b> (cùng cấp).</td>
+                <td>
+                  <div class="ex-good"><b>✅ Thực tế trên trang Cà Mau:</b><br>• <b>Hypernym → Hyponyms:</b> Phế liệu kim loại → sắt thép, đồng, nhôm, inox.<br>• <b>Meronyms:</b> Nhà máy thủy sản gồm <i>tủ cấp đông, máy nén lạnh, máy đá vảy, băng chuyền</i>.<br>• <b>Antonyms:</b> Nhôm đặc loại 1 (giá cao) ↔ nhôm lẫn sơn, keo, đinh tán (bị trừ giá).</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">14. Chunk Self-Containment &amp; Hồi Chỉ Xuyên Section</div>
+                  <span class="gloss-loc">📍 Từng đoạn H2/H3 (Khối ý &lt; ~200 từ)</span>
+                </td>
+                <td>AI search (AIO / ChatGPT) cắt từng <b>chunk (khối đoạn)</b> ra để chấm và trích dẫn. Một mục tự đứng nghĩa là cắt rời khỏi bài người/máy vẫn hiểu đầy đủ; <b>hồi chỉ xuyên section</b> là dùng chữ trỏ về mục trước (<i>"như đã nói ở trên", "loại này"</i>) làm mất ngữ cảnh.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Tự đứng (Cà Mau — H3 Đồng):</b> <i>"Đồng là nhóm phế liệu có giá trị thu mua cao nhất tại Cà Mau. Sơn Báu thu mua đồng từ nhà máy chế biến hải sản..."</i> → Cắt riêng đoạn này đi trích dẫn vẫn đủ chủ thể + địa bàn + dịch vụ.</div>
+                  <div class="ex-bad"><b>❌ Dính hồi chỉ (Rớt GE-19):</b> <i>"Như đã đề cập ở bảng trên, loại này có mức giá tốt nhất trong 5 nhóm vừa liệt kê."</i> → Cắt rời ra là vô nghĩa!</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">15. Contextual Bridge &amp; RQ (Representative Question)</div>
+                  <span class="gloss-loc">📍 Chỗ chuyển Main → Supplement &amp; câu trước Internal Link</span>
+                </td>
+                <td><b>Contextual Bridge</b> = câu/đoạn chuyển mạch tự nhiên từ chủ đề chính sang nội dung bổ trợ hoặc sang trang khác (có 1–3 câu giải thích lý do trước khi chèn link). <b>RQ</b> = heading/câu hỏi lớn đóng vai trò ranh giới chuyển lớp.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> Ở mục Khu vực có câu dẫn trước internal link: <i>"Khu vực thuộc tỉnh Bạc Liêu cũ, xem trang [thu mua phế liệu Bạc Liêu]."</i> → Người đọc hiểu rõ lý do chuyển trang (nhờ bối cảnh sáp nhập 1/7/2025).</div>
+                  <div class="ex-bad"><b>❌ Lỗi hay gặp:</b> Chèn trơ trọi dòng <i>"Xem thêm: Báo giá thu mua phế liệu đồng Sóc Trăng"</i> giữa H3 Đồng Cà Mau mà không có câu dẫn lý do liên quan.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">16. Query Fan-out (≤ 4 Cluster) &amp; QDP</div>
+                  <span class="gloss-loc">📍 Bước Research &amp; Lập Outline (Trạm 1–2)</span>
+                </td>
+                <td><b>Query Fan-out:</b> Khi user hỏi 1 câu, AI tự tách ra nhiều câu hỏi con (~90% gom vào <b>≤ 4 nhóm/cluster</b>).<br><b>QDP (Query Deserves a Page):</b> Khi nào 1 cụm từ khóa xứng đáng làm <b>1 trang riêng</b>, khi nào chỉ là H2/H3 — tránh 2 URL đánh nhau (Cannibalization).</td>
+                <td>
+                  <div class="ex-bad"><b>❌ Ca thật Indochinalight (Audit K1):</b> Trang Collection <code>/collections/wabi-sabi-pendant-lights</code> bị các trang Product con (Shibui, wabi-sabi bamboo, rattan wave) tranh cùng từ khóa chung <i>"wabi sabi pendant lights"</i> (tụt top 12–15).</div>
+                  <div class="ex-good"><b>✅ Cách xử lý QDP đúng:</b> Collection chỉ đánh từ khóa rộng (<i>wabi sabi pendant lights</i>); Product con chỉ đánh từ khóa có thuộc tính cụ thể (<i>bamboo, silk, cylinder</i>) và trỏ internal link ngược về Collection.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">17. Information Gain &amp; Non-Commodity (Lớp A + Lớp B)</div>
+                  <span class="gloss-loc">📍 Hàng H1 + Các H2 Main + Media</span>
+                </td>
+                <td><b>Information Gain</b> = giá trị/dữ liệu/góc nhìn MỚI mà Top 5–10 đối thủ chưa có.<br><b>Lớp A</b> = công cụ, bảng tra, sơ đồ (AI hỗ trợ dựng).<br><b>Lớp B</b> = ảnh chụp thật, phiếu cân, ca thực tế, số tự đo (chỉ doanh nghiệp mới có).</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt rất rõ trên trang Cà Mau:</b><br>• <b>Lớp A:</b> Mini-tool <i>"Lô hàng của bạn có đủ để Sơn Báu điều xe?"</i> + bảng đối chiếu xã/phường mới sau sáp nhập 1/7/2025.<br>• <b>Lớp B:</b> Mục <i>"Sơn Báu đã thu mua gì ở Cà Mau?"</i> kèm ảnh thực địa &amp; số liệu phiếu cân thật.</div>
+                  <div class="ex-bad"><b>❌ Bài Commodity (hay bị sếp chê):</b> Trang Collection/Blog chỉ viết lại mấy ý chung chung mà ChatGPT tóm tắt Top 5 là ra y hệt, không có bảng thông số riêng, không ảnh chụp sản phẩm/công trình thật.</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">18. Human Effort (`G-HE-01`) vs Effort Giả (`W15`)</div>
+                  <span class="gloss-loc">📍 Hàng H1 (Outline) → Thân bài &amp; Media</span>
+                </td>
+                <td><b>Human Effort</b> = đầu vào thật do con người/khách hàng cung cấp (ảnh chụp, số đo, phỏng vấn chuyên gia, dữ liệu vận hành) phải khai báo rõ trạng thái <code>"Đã có"</code> ở H1.<br><b>Effort giả</b> = AI tự bịa câu kiểu <i>"Qua 10 năm kinh nghiệm thực chiến của chúng tôi..."</i> mà không có nguồn thật ở H1.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt:</b> Hàng H1 ghi rõ <i>"Ảnh chụp thực địa thu mua xưởng tàu Cà Mau — team kinh doanh gửi — dùng ở H2 Dự án — Đã có"</i> → bài viết mô tả đúng số tấn, loại phế liệu trên phiếu cân.</div>
+                  <div class="ex-bad"><b>❌ Lỗi Chặn (W15):</b> Không có bất kỳ dữ liệu test nào từ Indochinalight nhưng AI tự viết <i>"Trong quá trình lắp đặt thử nghiệm tại 50 phòng khách, chúng tôi thấy đèn này giảm 30% độ chói"</i> → Effort giả, rớt ngay lập tức!</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">19. Modality (5 Mức Độ Chắc Chắn)</div>
+                  <span class="gloss-loc">📍 Động từ chính trong mỗi câu khẳng định</span>
+                </td>
+                <td>Chọn động từ khớp với độ mạnh của bằng chứng — tránh AI rào đón quá mức (<i>"có thể giúp cải thiện phần nào"</i>) hoặc khẳng định bừa khi chưa có chứng cứ: <code>present</code> (sự thật) · <code>can/may</code> (nghiên cứu) · <code>should</code> (gợi ý) · <code>must</code> (bắt buộc an toàn) · <code>will</code> (hệ quả chắc chắn).</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt (Cà Mau):</b> Sự thật chính sách dùng thì hiện tại chắc chắn: <i>"Sơn Báu nhận lô từ 500 kg. Cân tại chỗ, trả tiền trước khi xe rời đi."</i> Gợi ý khách dùng <i>nên/cần</i>: <i>"Gửi ảnh có thử nam châm để báo đúng mác."</i></div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">20. Nuke Words (Tier 1/2/3 Từ Khó) &amp; Độ Dài Câu Theo Ý (`W13`)</div>
+                  <span class="gloss-loc">📍 Toàn bộ câu chữ (Phase 3 &amp; Phase 6)</span>
+                </td>
+                <td><b>Nuke Words</b> = từ sáo rỗng AI lạm dụng (Tier 1 cấm 0 lần: <i>"đóng vai trò quan trọng", "trong bối cảnh hiện nay"</i>; Tier 3 là từ Hán-Việt khó hiểu cần đổi sang từ thường).<br><b>W13 mới:</b> Viết câu dài/ngắn <b>theo ý</b>, tránh các câu đều tăm tắp hoặc cắt câu cụt lốc.</td>
+                <td>
+                  <div class="ex-good"><b>✅ Tự nhiên (Cà Mau):</b> <i>"Nhôm lẫn sơn, keo, đinh tán bị trừ giá."</i> · <i>"Nhận cả máy không còn chạy."</i> — Từ thường, ngắn gọn, dân trong nghề đọc hiểu ngay.</div>
+                  <div class="ex-bad"><b>❌ Mùi AI / Hán-Việt nặng:</b> <i>"Quy trình phân loại phế liệu đóng vai trò then chốt trong việc tối ưu hóa giá trị kinh tế toàn diện cho quý doanh nghiệp."</i></div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">21. Claim-Guard (Chặn Claim Rủi Ro)</div>
+                  <span class="gloss-loc">📍 Title · Meta · Thân bài · CTA</span>
+                </td>
+                <td>Rà soát và chặn các câu gây rủi ro pháp lý / uy tín / Google Spam: <b>tự phong #1 / tốt nhất / hàng đầu</b> không có nguồn, <b>cam kết bảo đảm/hoàn tiền</b> sai hợp đồng, hoặc số liệu tự bịa/lệch bảng fact công ty.</td>
+                <td>
+                  <div class="ex-bad"><b>⚠️ Điểm cần soi (Cà Mau — Meta):</b> Meta đang có cụm <i>"giá tốt nhất tại Sơn Báu"</i> (dạng <code>self_superlative</code> tự xếp hạng nhất). Nên đổi thành số liệu kiểm chứng được như <i>"Giá 22.000–460.000đ/kg, cân kiểm định tại chỗ, thanh toán ngay"</i> — vừa tăng CTR vừa an toàn Claim-Guard!</div>
+                </td>
+              </tr>
+
+              <tr class="gloss-row">
+                <td>
+                  <div class="gloss-term">22. Passage Verifiability &amp; Blur Test 50%</div>
+                  <span class="gloss-loc">📍 Từng đoạn claim (AX6) &amp; Giao diện màn hình đầu (AX5)</span>
+                </td>
+                <td><b>Passage Verifiability:</b> Câu phát biểu claim quan trọng nằm đúng dưới heading liên quan và viết thành 1 câu hoàn chỉnh có thể trích dẫn nguyên văn (quotable).<br><b>Blur Test 50%:</b> Làm mờ 50% ảnh chụp trang web mà mắt thường vẫn nhận ra ngay đây là trang bán gì / làm dịch vụ gì (không bị chữ dày đặc như "bức tường chữ").</td>
+                <td>
+                  <div class="ex-good"><b>✅ Đạt trên Collection Indochinalight:</b> Above-the-fold phải thấy ngay H1 + lưới sản phẩm đèn Wabi-Sabi rõ hình + bộ lọc kích thước/chất liệu (Blur 50% nhận ra ngay trang E-com); phần mô tả tư vấn đặt gọn dưới lưới sản phẩm và không giấu bảng thông số vào tab ẩn JS.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const STORAGE_KEY = 'gtv_semantic_checklist_v2026_12';
+  const checkboxes = Array.from(document.querySelectorAll('.cl-item input[type="checkbox"]'));
+  const items = Array.from(document.querySelectorAll('.cl-item'));
+  const searchInput = document.getElementById('searchInput');
+  const filterChips = Array.from(document.querySelectorAll('.chip'));
+  let activeFilter = 'all';
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(cb => {
+        if (saved[cb.id]) {
+          cb.checked = true;
+          cb.closest('.cl-item').classList.add('checked');
+        }
+      });
+    } catch (e) {}
+    updateProgress();
+  }
+
+  function saveState() {
+    const state = {};
+    checkboxes.forEach(cb => { if (cb.checked) state[cb.id] = true; });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = checkboxes.filter(cb => cb.checked).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('totalProgressText').textContent = `${done} / ${total} (${pct}%)`;
+    document.getElementById('totalProgressBar').style.width = `${pct}%`;
+
+    const groups = ['gates', 'outline', 'writing', 'onpage', 'geo', 'audit'];
+    groups.forEach(g => {
+      const gItems = items.filter(el => el.dataset.group === g);
+      const gDone = gItems.filter(el => el.querySelector('input').checked).length;
+      const target = document.getElementById('prog-' + g);
+      if (target) target.textContent = `${gDone}/${gItems.length}`;
+    });
+  }
+
+  function applyFilters() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    items.forEach(el => {
+      const text = el.textContent.toLowerCase();
+      const tags = (el.dataset.tags || '').split(' ').filter(Boolean);
+      const isChecked = el.querySelector('input').checked;
+
+      let matchFilter = true;
+      if (activeFilter === 'unchecked') matchFilter = !isChecked;
+      else if (activeFilter !== 'all') matchFilter = tags.includes(activeFilter);
+
+      const matchQuery = !q || text.includes(q);
+      el.classList.toggle('hidden', !(matchFilter && matchQuery));
+    });
+
+    // Also filter glossary rows when searching
+    const glossRows = document.querySelectorAll('#glossaryTable tbody tr.gloss-row');
+    glossRows.forEach(row => {
+      const matchQuery = !q || row.textContent.toLowerCase().includes(q);
+      row.classList.toggle('hidden', !matchQuery);
+    });
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      cb.closest('.cl-item').classList.toggle('checked', cb.checked);
+      saveState();
+      updateProgress();
+      if (activeFilter === 'unchecked') applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  function resetChecks() {
+    if (!confirm('Đặt lại toàn bộ ô đã tick trong checklist?')) return;
+    checkboxes.forEach(cb => {
+      cb.checked = false;
+      cb.closest('.cl-item').classList.remove('checked');
+    });
+    saveState();
+    updateProgress();
+    applyFilters();
+  }
+
+  // SOP v4 Score Calculator
+  const inChan = document.getElementById('inChan');
+  const inNen = document.getElementById('inNen');
+  const scoreDisplay = document.getElementById('sopScoreDisplay');
+  function calcSopScore() {
+    const c = Math.max(0, parseInt(inChan.value || '0', 10) || 0);
+    const n = Math.max(0, parseInt(inNen.value || '0', 10) || 0);
+    const score = Math.max(0, 10 - 2 * c - 0.5 * n);
+    scoreDisplay.textContent = `${score.toFixed(1)} / 10`;
+    scoreDisplay.style.color = (c > 0 || score < 7) ? '#f87171' : (score < 8.5 ? '#fbbf24' : '#34d399');
+  }
+  inChan.addEventListener('input', calcSopScore);
+  inNen.addEventListener('input', calcSopScore);
+
+  loadState();
+  calcSopScore();
+</script>
+</body>
+</html>
